@@ -20,12 +20,12 @@ This wiki page was written by [Alegruz](https://github.com/Alegruz) on 2020.12.2
 
 # Further Reading
 
-- [POCU C 코딩 표준](https://docs.google.com/document/d/1x4EjRndf251abqnsolySzUtzoYojovjTMHE84Iy9kRg/edit#)
-- [Indian Hill C 코딩 표준](https://www.maultech.com/chrislott/resources/cstyle/indhill-cstyle.pdf)
-- [Linux Kernel 코딩 표준](https://www.kernel.org/doc/html/latest/process/coding-style.html)
-- [GNU C 코딩 표준](https://www.gnu.org/prep/standards/html_node/Writing-C.html#Writing-C)
-- [POCU C++ 코딩 표준](https://docs.popekim.com/ko/coding-standards/cpp)
-- [Unreal Engine C++ 코딩 표준](https://docs.unrealengine.com/en-US/ProductionPipelines/DevelopmentSetup/CodingStandard/index.html)
-- [Doom 3 코딩 표준](https://docs.google.com/file/d/0Bw_EFnOWRcU4ajhGRV9udmFqbFU/edit)
-- [IDesign C# 코딩 표준](https://www.idesign.net/downloads/getdownload/1985)
-- [Google Python 코딩 표준](https://google.github.io/styleguide/pyguide.html)
+- [POCU C Coding Standard](https://docs.google.com/document/d/1x4EjRndf251abqnsolySzUtzoYojovjTMHE84Iy9kRg/edit#)
+- [Indian Hill C Coding Style](https://www.maultech.com/chrislott/resources/cstyle/indhill-cstyle.pdf)
+- [Linux Kernel Coding Style](https://www.kernel.org/doc/html/latest/process/coding-style.html)
+- [GNU C Coding Standard](https://www.gnu.org/prep/standards/html_node/Writing-C.html#Writing-C)
+- [POCU C++ Coding Standard](https://docs.popekim.com/en/coding-standards/cpp)
+- [Unreal Engine C++ Coding Standard](https://docs.unrealengine.com/en-US/ProductionPipelines/DevelopmentSetup/CodingStandard/index.html)
+- [Doom 3 Coding Standard](https://docs.google.com/file/d/0Bw_EFnOWRcU4ajhGRV9udmFqbFU/edit)
+- [IDesign C# Coding Standard](https://www.idesign.net/downloads/getdownload/1985)
+- [Google Python Coding Guide](https://google.github.io/styleguide/pyguide.html)
