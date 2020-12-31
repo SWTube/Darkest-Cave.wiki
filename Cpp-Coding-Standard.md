@@ -26,7 +26,7 @@
     ```cpp
     void SomeMethod(const int someParameter)
     {
-    	  int someNumber;
+    	int someNumber;
         int id;
     }
     ```
@@ -105,9 +105,9 @@
     class Employee
     {
     protected:
-    		int mDepartmentID;
+    	int mDepartmentID;
     private:
-    		int mAge;
+    	int mAge;
     };
     ```
 
@@ -206,7 +206,7 @@
         class Employee
         {
         public:
-        		string Name;
+        	string Name;
         };
         ```
 
@@ -216,10 +216,10 @@
         class Employee
         {
         public:
-        		const string& GetName() const;
-        		void SetName(const string& name);
+        	const string& GetName() const;
+        	void SetName(const string& name);
         private:
-        		string mName;
+        	string mName;
         };
         ```
 
