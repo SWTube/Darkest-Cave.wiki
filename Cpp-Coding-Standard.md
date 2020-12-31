@@ -26,7 +26,7 @@
     ```cpp
     void SomeMethod(const int someParameter)
     {
-    	int someNumber;
+        int someNumber;
         int id;
     }
     ```
