@@ -16,7 +16,7 @@ This wiki page was written by [Alegruz](https://github.com/Alegruz) on 2020.12.2
     5. Observes Coding Standards and Conventions 
 - The core principle is readability. The code itself must act as the docs.
 - Better use `assert` during the development process rather than `exception`s to avoid errors.
-- [C++ Coding Conventions]()
+- [C++ Coding Standard](https://github.com/SWTube/2021-Special-Project/wiki/C---Coding-Standard)
 
 # Further Reading
 
