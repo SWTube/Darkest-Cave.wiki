@@ -35,7 +35,7 @@
         * 11. The Rendering Engine
 * [처음 만나는 Vulkan](https://www.hanbit.co.kr/media/books/book_view.html?p_code=B9036855727)
 * [DirectX 12를 이용한 3D 게임 프로그래밍 입문](https://www.hanbit.co.kr/store/books/look.php?p_code=B5088646371)
-* [https://www.hanbit.co.kr/store/books/look.php?p_code=B7243573423](https://www.gilbut.co.kr/book/view?bookcode=BN001639)
+* [OpenGL Super Bible](https://www.hanbit.co.kr/store/books/look.php?p_code=B7243573423)
 * [2D 게임 프로그래밍](http://www.acornpub.co.kr/book/2d-game#toc)
     * 2장 윈도우 프로그래밍 기초
     * 3장 DirectX 입문
