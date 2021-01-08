@@ -19,12 +19,16 @@
     * [engine/source/graphics](https://github.com/TorqueGameEngines/Torque2D/tree/master/engine/source/graphics)
     * [engine/source/gui](https://github.com/TorqueGameEngines/Torque2D/tree/master/engine/source/gui)
     * [engine/source/spine](https://github.com/TorqueGameEngines/Torque2D/tree/master/engine/source/spine)
+* [CRYENGINE](https://github.com/CRYTEK/CRYENGINE)
+    * [Code/CryEngine/CryAnimation](https://github.com/CRYTEK/CRYENGINE/tree/release/Code/CryEngine/CryAnimation)
 
 # Physics and Collisions
 * [cocos2d-x](https://github.com/cocos2d/cocos2d-x)
     * [cocos/physics](https://github.com/cocos2d/cocos2d-x/tree/v4/cocos/physics)
 * [Torque2D](https://github.com/TorqueGameEngines/Torque2D)
     * [engine/source/Box2D](https://github.com/TorqueGameEngines/Torque2D/tree/master/engine/source/Box2D)
+* [CRYENGINE](https://github.com/CRYTEK/CRYENGINE)
+    * [Code/CryEngine/CryPhysics](https://github.com/CRYTEK/CRYENGINE/tree/release/Code/CryEngine/CryPhysics)
 
 # Audio
 * [cocos2d-x](https://github.com/cocos2d/cocos2d-x)
@@ -33,6 +37,8 @@
     * [scene/audio](https://github.com/godotengine/godot/tree/master/scene/audio)
 * [Torque2D](https://github.com/TorqueGameEngines/Torque2D)
     * [engine/source/audio](https://github.com/TorqueGameEngines/Torque2D/tree/master/engine/source/audio)
+* [CRYENGINE](https://github.com/CRYTEK/CRYENGINE)
+    * [Code/CryEngine/CryAudioSystem](https://github.com/CRYTEK/CRYENGINE/tree/release/Code/CryEngine/CryAudioSystem)
 
 # AI
 * [cocos2d-x](https://github.com/cocos2d/cocos2d-x)
@@ -41,6 +47,8 @@
     * [core/math](https://github.com/godotengine/godot/tree/master/core/math)
 * [Torque2D](https://github.com/TorqueGameEngines/Torque2D)
     * [source/component/behaviors](https://github.com/TorqueGameEngines/Torque2D/tree/master/engine/source/component/behaviors)
+* [CRYENGINE](https://github.com/CRYTEK/CRYENGINE)
+    * [Code/CryEngine/CryAISystem](https://github.com/CRYTEK/CRYENGINE/tree/release/Code/CryEngine/CryAISystem)
 
 # Gameplay
 * [cocos2d-x](https://github.com/cocos2d/cocos2d-x)
@@ -51,6 +59,8 @@
 * [Torque2D](https://github.com/TorqueGameEngines/Torque2D)
     * [engine/source/input](https://github.com/TorqueGameEngines/Torque2D/tree/master/engine/source/input)
     * [engine/source/messaging](https://github.com/TorqueGameEngines/Torque2D/tree/master/engine/source/messaging)
+* [CRYENGINE](https://github.com/CRYTEK/CRYENGINE)
+    * [Code/CryEngine/CryInput](https://github.com/CRYTEK/CRYENGINE/tree/release/Code/CryEngine/CryInput)
 
 # Core
 * [cocos2d-x](https://github.com/cocos2d/cocos2d-x)
