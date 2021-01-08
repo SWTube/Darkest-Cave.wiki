@@ -37,6 +37,8 @@
 # AI
 * [cocos2d-x](https://github.com/cocos2d/cocos2d-x)
     * [cocos/navmesh](https://github.com/cocos2d/cocos2d-x/tree/v4/cocos/navmesh)
+* [godot](https://github.com/godotengine/godot)
+    * [core/math](https://github.com/godotengine/godot/tree/master/core/math)
 * [Torque2D](https://github.com/TorqueGameEngines/Torque2D)
     * [source/component/behaviors](https://github.com/TorqueGameEngines/Torque2D/tree/master/engine/source/component/behaviors)
 
