@@ -50,7 +50,7 @@
 
 # Audio
 * [cocos2d-x](https://github.com/cocos2d/cocos2d-x)
-    * [cocos/audio]https://github.com/cocos2d/cocos2d-x/tree/v4/cocos/audio
+    * [cocos/audio](https://github.com/cocos2d/cocos2d-x/tree/v4/cocos/audio)
 * [godot](https://github.com/godotengine/godot)
     * [scene/audio](https://github.com/godotengine/godot/tree/master/scene/audio)
 * [Torque2D](https://github.com/TorqueGameEngines/Torque2D)
