@@ -6,8 +6,11 @@
 
 모든 소스파일(.h, .cpp 등)은 반드시 첫번째 줄에 저작권 표시를 해야한다:
 
-```jsx
-// Copyright SWTube All Rights Reserved.
+```cpp
+/*!
+ * Copyright (c) 2021 SWTube. All rights reserved.
+ * Licensed under the GPL-3.0 License. See LICENSE file in the project root for license information.
+ */
 ```
 
 # 명명 규칙
