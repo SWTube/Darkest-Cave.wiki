@@ -37,12 +37,22 @@
 ### Polymorphism
 * **Different Action** of **Different Types of Objects** from a **Single Command**
     * ```cpp
-      Marine.Attack();   // attacks both ground and air units with machine gun
-      Lurker.Attack();   // attacks only ground units with spikes
-      Valkyrie.Attack(); // attacks only air units with missiles
+      marine.Attack();   // attacks both ground and air units with machine gun
+      lurker.Attack();   // attacks only ground units with spikes
+      valkyrie.Attack(); // attacks only air units with missiles
       ```
 * Program decides which function to call during run-time -> "Late Binding"
 * Normal function calls are "Early Binding" -> decided on compile-time
 * Needs to be inherited in order to perform polymorphism
     * Parent class declared the function (`virtual void Unit::Attack();`)
     * Child class overrides the function (`void Marine::Attack() override;`)
+* Practical Reason:
+    * Save and Deal with different types of classes uniformly
+        * ex) call `Attack()` function uniformly using `for` statements
+            * ```
+              std::vector<Unit*> units;    // {Marine* marine, Lurker* lurker, Valkyrie* valkyrie}
+              for (const Unit* unit : units)
+              {
+                  unit->Attack();
+              }
+              ```
