@@ -41,3 +41,8 @@
       Lurker.Attack();   // attacks only ground units with spikes
       Valkyrie.Attack(); // attacks only air units with missiles
       ```
+* Program decides which function to call during run-time -> "Late Binding"
+* Normal function calls are "Early Binding" -> decided on compile-time
+* Needs to be inherited in order to perform polymorphism
+    * Parent class declared the function (`virtual void Unit::Attack();`)
+    * Child class overrides the function (`void Marine::Attack() override;`)
