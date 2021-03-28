@@ -56,3 +56,213 @@
                   unit->Attack();
               }
               ```
+
+### (Data) Abstraction
+* Abstraction means "Generalization"
+* If you are using a class, you need not know the internal details of the class
+    * All you have to do is to use the methods given
+
+### Association
+* Relation where a class uses the functions given by another class
+* Divided into **Aggregation** and **Composition**
+    * Often referred as "Composition" as whole
+
+### Composition
+* Creating a class out of other classes
+    * ex) Person is consisted of:
+        * Brain
+        * Stomach
+        * Bones
+        * etc...
+* Each subclasses doesn't mean anything when used alone
+* Main class' lifecycle is subclasses' lifecycle
+
+### Aggregation
+* Each subclasses has there own lifecycle
+    * ex) Desktop is consisted of:
+        * Monitor
+        * CPU
+        * Keyboard
+        * Mouse
+        * etc...
+
+## Class
+* Recipe to create a new object
+    * Attribute (State)
+    * Action
+    * etc.
+
+### State
+* Also called as:
+    * Member Variable
+    * Field
+    * Attribute
+    * etc.
+
+### Action
+* Also called as:
+     * Member Function
+     * Method
+     * Message
+
+### Memory Structure
+* Stack Allocation
+    * ```
+      Marine marine();    // allocated into stack
+      ```
+* Heap Allocation
+    * ```
+      Marine* marine = new Marine();    // dynamically allocated into heap
+      ```
+
+### Instance
+* Another word for "object"
+* Instantiation: creating an object from a class
+
+### Pass by Pointer / Reference
+* Passing by value doesn't change the original variables' states
+    * ```
+      void ChangeUnitHp(Unit unit, int newHp)
+      {
+          unit.hp = newHp;
+      }
+
+      Marine marine; // hp == 50
+      ChangeUnitHp(marine, 10);
+      // marine's hp is still 50
+      ```
+* Passing by Pointer
+    * ```
+      void ChangeUnitHp(Unit* unit, int newHp)
+      {
+          unit->hp = newHp;
+      }
+
+      Marine* marine = new Marine(); // hp == 50
+      ChangeUnitHp(marine, 10);
+      // marine's hp is now 10
+      ```
+* Pass by Reference
+    * ```
+      void ChangeUnitHp(Unit& unit, int newHp)
+      {
+          unit.hp = newHp;
+      }
+
+      Marine marine; // hp == 50
+      ChangeUnitHp(marine, 10);
+      // marine's hp is now 50
+      ```
+
+### Data Initialization
+* C doesn't default initialize the member variables ("trash value")
+
+### `.`, `->` operator
+* `.` operator
+    * Access object's member variable
+* `->` operator
+    * Access member variable of the object indirected by the pointer
+
+### Constructor
+* An object must be "valid" when made
+* Compiler creates default constructor when there is none
+    * this is how C++ default initializes unlike C
+    * but... if not intended, then do not let compiler decide on its own
+
+#### Why Initialize with Constructors?
+1. The term Constructor already containes the meaning to "construct" an object
+    * you don't construct something that is empty / invalid
+2. Postcondition: State of an object must be valid as soon as constructed
+3. UX
+    * Might lead Users of the class into mistakes
+    * What if new member variable is added to the class? The users must update their own "initialization codes"
+    * What state should I initialize, and what value should I use?
+
+### Access Modifier
+* Object must be responsible of its own state
+* `public`: Anyone can access
+* `protected`: Any children can access
+* `private`: Off limits, only same classes allowed
+
+#### Why Use "`private` Methods"?
+* Prevents code duplications
+* Sometimes used to privatize constructors
+
+### Getters / Setters
+#### Getters
+* Used to let external world read certain states
+* Normally create a public method
+    * ```
+      marine.GetHp();    // 50
+      ```
+
+#### Setters
+* Used to let external world write certain states
+* Normally create a public method
+    * ```
+      marine.SetHp(30);   // marine's hp is now 30
+      ```
+* Setters aren't a MUST!! If not needed, then don't implement it!!
+
+#### Advantages of Accessing a State using Methods
+1. No need to save member variable, just calculate them in getter
+2. setter can perform additional logic
+3. can implement polymorphism through inheritance
+
+### Best Practice: Member variables are `private`
+* Data Hiding. Information Hiding
+
+### Best Practice: New objects must be valid
+* Use Constructors
+
+### Best Practice: Add getters freely
+* But don't return them by Reference! CONST REFERENCE!!
+
+### Best Practice: Think before adding setters
+* Ideal way to write a state:
+    * User of the object directs some action
+    * As a result of the action, a state changes
+    * Thus, the object has changed the state by itself
+
+## How to Think Object Orientedly?
+* Real world objects are passive
+* Objects in OO are a bit more active
+
+## Flexible Design is not the Best!!
+* Flexibility == Recyclability
+* Why recycle?
+    * Can use that code to somewhere else
+* Why not recycle?
+     * There might be no gains to the end-users
+* You must balance between "Performance" and "Flexibility"!!
+
+# OOP Study Guideline
+1. Be in a Basic Attidue of a Programmer
+    * Write readable, clear code
+    * Write codes hard to make mistakes
+    * Write codes that solves problems
+    * Debug when a problem occurs
+2. Learn how to recycle when needed
+
+# Static Method
+## Problem with OOP
+* Even simple operations require an object
+* What if I need to perform class-wise, not object-wise?
+
+## Static Member Function
+```
+static const char* GetName();
+```
+
+## Static Class and Constructor
+* Available, but normally is deleted or privatized
+    * Static classes provide static functions, so why allocate unneeded memory?
+```
+public:
+    StaticClass() = delete;
+```
+or
+```
+private:
+    StaticClass();
+```
