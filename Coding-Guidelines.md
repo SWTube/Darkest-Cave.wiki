@@ -266,3 +266,42 @@ or
 private:
     StaticClass();
 ```
+
+## Static Member Variable
+```
+// Marine.h
+class Marine
+{
+public:
+    Marine()
+    {
+        // ...
+        ++msNumCreated;
+    }
+    // ...
+    static size_t GetNumCreated()
+    {
+        return msNumCreated;
+    }
+private:
+    // ...
+    static size_t msNumCreated;    // tracks the number of Marines created
+};
+
+// Marine.cpp
+size_t Marine::msNumCreated = 0;
+
+// Main.cpp
+int main()
+{
+    Marine marine0;    // msNumCreated = 1
+    Marine marine1;    // msNumCreated = 2
+    Marine::GetNumCreated();    // 2
+}
+```
+
+## `static`
+1. `static` member variable and member functions belongs to the class (exists uniquely)
+2. non-`static`s belongs to the object (there are *n* non-`static`s if there are *n* objects)
+3. non-`static` -> `static` : Accessible
+4. `static` -> non-`static` : Inaccessible
