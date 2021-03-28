@@ -18,37 +18,78 @@ static void SetVerbosity(eLogVerbosity verbosity);
 ### `Verbose` / `LOGV`
 ```cpp
 static void Verbose(
-	eLogChannel channel, const char* fileName, const char* functionName, int32_t lineNumber, const char* message, std::ostream& os = std::cout);
+	eLogChannel channel,
+	const char* fileName,
+	const char* functionName,
+	int32_t lineNumber,
+	const char* message,
+	std::ostream& os = std::cout
+);
 #define LOGV(channel, message, os) cave::LogManager::Verbose(channel, __FILE__, __func__, __LINE__, message, os)
 ```
 
 ### `Debug` / `LOGD`
 ```cpp
-static void Debug(eLogChannel channel, const char* fileName, const char* functionName, int32_t lineNumber, const char* message, std::ostream& os = std::cout);
+static void Debug(
+	eLogChannel channel,
+	const char* fileName, 
+	const char* functionName, 
+	int32_t lineNumber, 
+	const char* message, 
+	std::ostream& os = std::cout
+);
 #define LOGD(channel, message, os) cave::LogManager::Debug(channel, __FILE__, __func__, __LINE__, message, os)
 ```
 
 ### `Info` / `LOGI`
 ```
-static void Info(eLogChannel channel, const char* fileName, const char* functionName, int32_t lineNumber, const char* message, std::ostream& os = std::cout);
+static void Info(
+	eLogChannel channel, 
+	const char* fileName, 
+	const char* functionName, 
+	int32_t lineNumber, 
+	const char* message, 
+	std::ostream& os = std::cout
+);
 #define LOGI(channel, message, os) cave::LogManager::Info(channel, __FILE__, __func__, __LINE__, message, os)
 ```
 
 ### `Warn` / `LOGW`
 ```cpp
-static void Warn(eLogChannel channel, const char* fileName, const char* functionName, int32_t lineNumber, const char* message, std::ostream& os = std::cout);
+static void Warn(
+	eLogChannel channel, 
+	const char* fileName, 
+	const char* functionName, 
+	int32_t lineNumber, 
+	const char* message, 
+	std::ostream& os = std::cout
+);
 #define LOGW(channel, message, os) cave::LogManager::Warn(channel, __FILE__,__func__,  __LINE__, message, os)
 ```
 
 ### `Error` / `LOGE`
 ```cpp
-static void Error(eLogChannel channel, const char* fileName, const char* functionName, int32_t lineNumber, const char* message, std::ostream& os = std::cout);
+static void Error(
+	eLogChannel channel, 
+	const char* fileName, 
+	const char* functionName, 
+	int32_t lineNumber, 
+	const char* message, 
+	std::ostream& os = std::cout
+);
 #define LOGE(channel, message, os) cave::LogManager::Error(channel, __FILE__, __func__, __LINE__, message, os)
 ```
 
 ### `Assert` / `LOGA`
 ```cpp
-static void Assert(eLogChannel channel, const char* fileName, const char* functionName, int32_t lineNumber, const char* message, std::ostream& os = std::cout);
+static void Assert(
+	eLogChannel channel, 
+	const char* fileName, 
+	const char* functionName, 
+	int32_t lineNumber, 
+	const char* message, 
+	std::ostream& os = std::cout
+);
 #define LOGA(channel, message, os) cave::LogManager::Assert(channel, __FILE__, __func__, __LINE__, message, os)
 ```
 
