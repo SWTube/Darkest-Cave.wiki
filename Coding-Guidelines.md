@@ -305,3 +305,78 @@ int main()
 2. non-`static`s belongs to the object (there are *n* non-`static`s if there are *n* objects)
 3. non-`static` -> `static` : Accessible
 4. `static` -> non-`static` : Inaccessible
+* Why Global < `static`
+    1. can control accessibility through access modifier
+    2. name duplication is less possible because `static`s exists in the class
+
+# Design Pattern
+* Humans love patterns
+* Solutions to common problems in Software Architecturing
+* Common, General
+* **Not a Complete Solution**
+
+## Advantages (from the Writers of GoF)
+1. Already Validated, Tested. Improves development speed
+    * Can prevent "unknown" issues
+    * but wait, "unknown"? that means we don't know the pattern?
+2. Construct a common terminology among programmers
+
+## Disadvantages (from the real world)
+1. Wrong answers
+    * The book is based on C++. But other languages doesn't need half of their solutions
+2. You can call "guidelines" as "patterns"
+    * just a guideline
+    * very subjective
+    * not a solution, so its not a pattern
+    * we call something more detailed as "BEST PRACTICE"
+3. **Often malused**
+    * Makes program complicated
+    * Students are subject to this kind of mistakes
+4. **Inefficient**
+    * Design patterns are very common and abstract
+    * can result in duplicate codes, drops performance
+5. Not really "innovative"
+    * There are already a lot of abstraction methods being used, why bring up some other terminology from another field?
+
+## How to Study Design Pattern?
+1. To prevent oneself from poisoned apple
+2. There are some patterns frequently used
+    * used without knowing that it is some kind of a pattern
+* Studying design pattern with a book requires more than two years of professional experience. Just program without knowing it.
+
+## Singleton Pattern
+* **Restrict number of instance to ONE**
+1. Maximum one instance per run-time
+2. Can be access globally
+
+```
+// Singleton.h
+class Singleton
+{
+public:
+    static Singleton* GetInstance();
+private:
+    static Singleton* msInstance;
+};
+
+// Singleton.cpp
+Singleton* Singleton::msInstance = 0;
+
+static Singleton* Singleton::GetInstance()
+{
+    if (msInstance == nullptr)
+    {
+        msInstance = new Singleton();
+    }
+
+    return msInstance;
+}
+```
+
+### Singleton vs `static`
+#### What `static` Can't Do
+1. Polymorphism
+2. Can't switch to Multiton
+3. Can't control when to initialize the object
+
+# Inheritance
