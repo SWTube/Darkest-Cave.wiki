@@ -36,7 +36,7 @@
 
 ### Polymorphism
 * **Different Action** of **Different Types of Objects** from a **Single Command**
-    * ```
+    * ```cpp
       Marine.Attack();   // attacks both ground and air units with machine gun
       Lurker.Attack();   // attacks only ground units with spikes
       Valkyrie.Attack(); // attacks only air units with missiles
