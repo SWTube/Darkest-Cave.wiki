@@ -17,7 +17,8 @@ static void SetVerbosity(eLogVerbosity verbosity);
 
 ### `Verbose` / `LOGV`
 ```cpp
-static void Verbose(eLogChannel channel, const char* fileName, const char* functionName, int32_t lineNumber, const char* message, std::ostream& os = std::cout);
+static void Verbose(
+	eLogChannel channel, const char* fileName, const char* functionName, int32_t lineNumber, const char* message, std::ostream& os = std::cout);
 #define LOGV(channel, message, os) cave::LogManager::Verbose(channel, __FILE__, __func__, __LINE__, message, os)
 ```
 
