@@ -356,6 +356,7 @@ class Singleton
 public:
     static Singleton* GetInstance();
 private:
+    Singleton() = default;
     static Singleton* msInstance;
 };
 
