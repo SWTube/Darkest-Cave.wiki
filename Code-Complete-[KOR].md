@@ -186,3 +186,193 @@ private:
 		};
 		```
 		* 몇 개의 루틴은 더 적절한 다른 클래스로 이동. 몇 개의 루틴들은 `InitializeUserInterface()`와 다른 루틴에서 사용할 `private` 루틴으로 변환
+* **클래스 인터페이스에서 일관된 추상화 수준을 표현한다**.
+	* 각각의 클래스는 오직 하나의 ADT만을 구현해야
+	* 추상화 수준이 뒤섞인 클래스 인터페이스
+		```cpp
+		class EmployeeCensus: public ListContainer
+		{
+		public:
+			...
+			// public routines
+			void AddEmployee(Employee employee);
+			void RemoveEmployee(Employee employee);
+			// 이 루틴들의 추상화는 '직원' 수준
+			
+			Employee NextItemInList();
+			Employee FirstItem();
+			Employee LastItem();
+			// 이 루틴들의 추상화는 '목록' 수준
+		private:
+			...
+		};
+		```
+		* 두 개의 ADT, `Employee`와 `ListContainer`를 표현하고 있음. 컨테이너 클래스가 사용되고 있다는 사실을 추상회에 포함해야하나?
+	* 추상화 수준이 일관성 있는 클래스 인터페이스
+		```cpp
+		class EmployeeCensus
+		{
+		public:
+			...
+			// public 루틴
+			void AddEmployee(Employee employee);
+			void RemoveEmployee(Employee employee);
+			Employee NextEmployee();
+			Employee FirstEmployee();
+			Employee LastEmployee();
+			// 이 루틴들의 추상화는 '직원' 수준
+			...
+		private:
+			ListContainer mEmployeeList;
+			// 클래스가 ListContainer 라이브러리를 사용한다는 사실이 감추어져있음
+			...
+		};
+		```
+* **클래스가 구현하고 있는 추상화가 무엇인지 확실하게 이해해야**.
+	* 어떤 클래스들은 서로 비슷해서 어떤 추상화를 구현하는지 좀 주의를 기울여야함
+* **서로 반대되는 기능을 갖는 서비스 쌍(pair)을 제공하라**.
+	* 불을 켰으면 끄고, 리스트에 추가했으면 제거하고, 메뉴를 활성화했으면, 비활성화해야
+	* 물론 불필요하게 막 만들어서는 안되지만, 한 번 정도는 생각해봐야
+* **관련 없는 정보를 다른 클래스로 이동시켜라**.
+	* 한 클래스에서 만약 A 함수들은 A 데이터만 다루고 B 함수들은 B 데이터만 다루고 있다면 클래스 A, B 둘로 나눠야
+* **가능하다면, 인터페이스를 의미론적이기보다는 프로그래밍적으로 만들어라**.
+	* 프로그래밍적 부분: 데이터형과 컴파일러에 의해서 실행될 수 있는 인터페이스의 특성들
+	* 의미론적 부분: 인터페이스가 어떻게 사용될 것인지에 대한 가정들
+		* 컴파일러에 의해 실행 불가
+		* "RoutineA는 RoutineB보다 먼저 호출되어야해!"
+		* "dataMember1이 RoutineA에 전달되기 전에 초기화되어 있지 않으면 RoutineA랑 충돌할거야!"
+		* 주석 같은 걸로 설명해야하지만, 인터페이스들은 최대한 문서에 적게 의존해야...
+	* 컴파일러에 의해 실행될 수 없는 부분은 잘못 사용될 수 있는 부분
+	* Assert 같은 걸로 의미론적인 인터페이스 요소들을 프로그래밍적인 인터페이스 요소로 변환해야함
+* **수정 시 인터페이스의 추상화가 손상되는 것을 조심**.
+	* 유지 보수 중에 추상화가 손상되고 있는 클래스 인터페이스 예시
+		```cpp
+		class Employee
+		{
+		public:
+			...
+			// public 루틴들
+			FullName GetName() const;
+			String GetAddress() const;
+			String GetWorkPhone() const;
+			...
+			bool IsJobClassificationValid(JobClassification jobClass);
+			bool IsZipCodeValid(Address address);
+			bool IsPhoneNumberValid(PhoneNumber phoneNumeber);
+			
+			SqlQuery GetQueryToCreateNewEmployee() const;
+			SqlQuery GetQueryToModifyEmployee() const;
+			SqlQuery GetQueryToRetrieveEmployee() const;
+			...
+		private:
+			...
+		};
+				
+		```
+		* 분명 추상화해놨던게 연관성 뚜렷하지 않은 짬뽕 함수가...
+		* 직원의 우편변호 / 전화번호 / 업무 분류 확인하거나 검사하는 루틴에는 논리적인 연관성이...
+		* SQL 쿼리 노출하는 루틴들은 `Employee` 추상화 수준보다 더 로우레벨이라...
+* **인터페이스 추상화와 어긋나는 `public` 멤버 추가하지 말라**.
+	* 어떤 루틴을 추가할 때, "이 루틴이 기존의 인터페이스가 제공하는 추상화와 일관성이 있는가?"라는 질문을 해야
+* **추상화와 응집도를 함께 고려하라**.
+	* 좋은 추상화를 제공하는 클래스 인터페이스는 일반적으로 강한 응집도를 보임
+
+#### 좋은 캡슐화
+* **클래스와 멤버에 대한 접근성 최소화**.
+	* 만약 어떤 규칙이 `public`, `protected`, `private` 중 어디에 넣을지 고민된다면 걍 최고로 엄격한 수준 선택하는게 맞음.
+	* 제일 중요한 건 "인터페이스 추상화의 무결성을 가장 잘 유지하는 것은 무엇인가?"임
+	* 노출시켜도 추상화와 일관되면 노출시켜도 큰 문제는 안되긴 할 것.
+* **멤버 데이터를 `public`으로 노출하지 말라**.
+	```cpp
+	// Point.h
+	float GetX();
+	void SetX(float x);
+	```
+	* 이러면 내부 구현이 `float x`인지, `Point` 클래스가 `double`로 저장하고 `float`으로 변환하는지, 이 값들을 달나라에 저장하고 우주에 있는 인공위성이 쏴주는지 모른다
+* **내부의 세부적인 구현 사항들을 클래스의 인터페이스에 입력하지 않는다**.
+	* 클래스의 세부적인 구현 사항들을 노출하고 있는 예제
+		```cpp
+		class Employee
+		{
+		public:
+			...
+			Employee(
+				FullName name,
+				String address,
+				String workPhone,
+				String homePhone,
+				TaxId taxIdNumber,
+				JobClassification jobClass
+			);
+			...
+			FullName GetName() const;
+			String GetAddress() const;
+			...
+		private:
+			String mName;
+			String mAddress;
+			int mJobClass;
+			...
+		};
+		```
+		* 클래스의 헤더 파일에 `private` 선언부를 포함시키는게 캡슐화에 크게 위반 안되는 것처럼 보이지만, 프로그래머 입장에서는 세부적이 ㄴ구현 사항들이 다 보이는 것
+		* Scott Meyers의 Effective C++의 Item 34번에 의하면 클래스 구현부와 클래스 인터페이스를 분리하라고 함
+	* 클래스의 세부적인 구현 사항들을 감추고 있는 예제
+		```cpp
+		class Employee
+		{
+		public:
+			...
+			Employee(
+				FullName name,
+				String address,
+				String workPhone,
+				String homePhone,
+				TaxId taxIdNumber,
+				JobClassification jobClass
+			);
+			...
+			FullName GetName() const;
+			String GetAddress() const;
+			...
+		private:
+			EmployeeImplementation* mImplementation;
+			// 세부적인 구현 사항들이 이 포인터 내부에 감추어져 있음
+			...
+		};
+		```
+	* 역자: 좀 극단적인 데이터 은닉의 예시 아닌가? ㅋㅋ...
+* **클래스의 사용자들을 추측하지 말라**.
+	* 클래스는 클래스 인터페이스의 계약대로 설계되고 구현되어야
+	* 인터페이스 문서 외의 것은 어떻게 사용하고 어떻게 사용하지 않을지에 대한 추측도 해서는 안됨
+	* 이런 주석은 사용자를 지나치게 인식하고 있는 것:
+		```cpp
+		// x, y, z 값이 0.0으로 초기화되면 DerivedClass가 잘못되기 때문에
+		// x, y, z를 1.0으로 초기화한다.
+		```
+* **`friend` 클래스를 피하라**.
+	* State 패턴은 몰라도 일반적으로는 한 번에 생각해야하는 코드의 양도 늘리고, 복잡성을 증가시킴
+* **루틴이 `public` 루틴만 사용한다고 해서 `public`에 놓지 말라**.
+	* `public`만 사용한다는게 중요한게 아니라, 그 루틴을 노출하는게 인터페이스에 의해서 표현된 추상화와 일관성이 있는지가 중요
+* **코드를 작성할 때의 편의성보다 읽을 때의 편의성을 추구해야**.
+	* 코드는 작성하는 시간보다 읽는 시간이 훨씬 길다
+* **캡슐화의 의미론적인 위반을 매우, 매우 주의하라**.
+	* 문법적인 오류만 피한다고 끝이 아님. 사실 이거 피해도 또 새로운 오류들을 만나는 급행열차 프리패스 티켓 얻은거임 ㅋㅋ.
+	* 클래스의 사용자가 의미론적으로 캡슐화를 망가뜨릴 수 있는 몇가지 예시들:
+		* 클래스 A의 `InitializeOperations()` 루틴을 호출하지 않는다. 왜냐면 클래스 A의 `PerformFirstOperation()` 루틴이 `InitializeOperations()` 루틴을 자동으로 호출하는 것을 알고 있기 때문
+		* `employee.Retrieve(database)` 함수를 호출하기 전에 `database.Connect()` 루틴을 호출하지 않는다. 왜냐면 전자 함수 호출할 때 데이터베이스에 연결 안되어있으면 자동으로 연결해주는 것을 알고 있기 때문
+		* 클래스 A의 `Terminate()` 루틴을 호출하지 않는다. 왜냐면 클래스 A의 `PerformFinalOperation()` 루틴이 이미 호출되었다는 것을 알고 있기 때문
+		* `ObjectA`에 의해 생성된 `ObjectB`에 대한 포인터나 참조를 `ObjectA`가 영역을 벗어난 후에도 사용한다. 왜냐면 `ObjectA`가 `ObjectB`를 정적 공간에 보관해서 `ObjectB`는 계속해서 접근할 수 있다는 것을 알고 있기 때문
+		* `ClassA.MAXIMUM_ELEMENTS` 대신 클래스 B의 MAXIMUM_ELEMENTS 상수를 사용. 왜냐면 두 상수는 값이 같음을 알고 있기 때문.
+	* 이 예제들의 문제:
+		* 클라이언트 코드가 클래스의 `public` 인터페이스에 의존하지 않고 `private` 구현에 의존하고 있다는 점
+		* 올바른 반응은 클래스 인터페이스 파일 / 문서를 보고 클래스를 사용하는 것 (역자: cppreference 처럼)
+* **지나치게 밀접한 결합을 주의한다**.
+	* 결합은 느슨할 수록 좋다. (역자: decoupling이라 부름)
+	* 일반적인 지침들:
+		* 클래스와 멤버의 접근성을 최소화
+		* `friend` 클래스는 밀접하게 결합되기 때문에 피하라
+		* 파생 클래스가 기본 클래스와 느슨하게 연결되도록, 기본 클래스의 데이터를 `protected`보다 `private`으로 선언하라
+		* 클래스의 `public` 인터페이스에서 멤버 데이터를 노출하지 말라
+		* 캡슐화의 의미론적 위반을 경계하라
+		* "데미테르의 법칙"을 준수하라
