@@ -176,17 +176,13 @@ private:
 		public:
 			...
 			// public 루틴들
-			void InitializeCommandStack();
-			void PushCommand(Command command);
-			Command PopCommand();
-			void ShutdownCommandStack();
-			void InitializeReportFormattig();
-			void FormatReport(Report report);
-			void PrintReport(Report report);
-			void InitializeGlobalData();
-			void ShutdownGlobalData();
+			void InitializeUserInterface();
+			void ShutdownUserInterface();
+			void InitializeReports();
+			void ShutdownReports();
 			...
 		private:
 			...
 		};
 		```
+		* 몇 개의 루틴은 더 적절한 다른 클래스로 이동. 몇 개의 루틴들은 `InitializeUserInterface()`와 다른 루틴에서 사용할 `private` 루틴으로 변환
