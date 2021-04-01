@@ -104,3 +104,89 @@ coolingSystem.CloseValve(valveNumber)
 |할당된 메모리의 크기를 변경한다|특정한 층으로 이동시킨다|
 ||현재 층을 보고한다|
 ||현관 층으로 돌아간다|
+
+* **전형적인 저수준 데이터 형을 저수준 데이터 형이 아닌 ADT로 만들거나 사용하라**.
+* **파일과 같은 일반적인 개체들을 ADT로 취급하라**.
+* **간단한 항목이라도 ADT로 취급하라**.
+* **ADT가 저장되어 있는 매체에 독립적으로 ADT를 참조하라**. 용량이 커서 디스크에 저장된 보험료 테이블이 있다면, 이걸 `RateFile.Read()`와 같이 파일로 접근하기보다는, `rateTable.Read()` 등으로 보험료 테이블과 같은 ADT로 참조하도록.
+
+#### 비 개체 지향 프로그래밍 환경에서 여러 개의 데이터 인스턴스를 ADT로 다루기
+* C++은 개체지향이므로 생략
+
+#### ADT와 클래스
+ADT는 클래스의 기본 개념에 대한 근간. 클래스는 ADT에 상속과 다형성을 더한 것이라 생각하면 됨.
+
+### 6.3 좋은 클래스 인터페이스
+#### 좋은 추상화
+* 좋은 추상화를 갖는 클래스 인터페이스 예제
+```cpp
+class Employee
+{
+public:
+    // public 생성자와 소멸자
+    Employee();
+    Employee(
+        FullName name,
+        String address,
+        String workPhone,
+        String homePhone,
+        TaxId taxIdNumber,
+        JobClassification jobClass
+    );
+    virtual ~Employee();
+    // public 루틴들
+    FullName GetName() const;
+    String GetAddress() const;
+    String GetWorkPhone() const;
+    String GetHomePhone() const;
+    TaxId GetTaxIdNumber() const;
+    JobClassification GetJobClassfication() const;
+    ...
+private:
+    ...
+};
+```
+
+* 잘못된 추상화를 갖는 클래스 인터페이스 예제
+```cpp
+class Program
+{
+public:
+    ...
+    // public 루틴들
+    void InitializeCommandStack();
+    void PushCommand(Command command);
+    Command PopCommand();
+    void ShutdownCommandStack();
+    void InitializeReportFormattig();
+    void FormatReport(Report report);
+    void PrintReport(Report report);
+    void InitializeGlobalData();
+    void ShutdownGlobalData();
+    ...
+private:
+    ...
+};
+```
+    * 명령 스택이나 보고서 루틴, 전역 데이터 간의 연관성 찾기가 어려움...  일관된 추상화를 표현하고 있지 않아 응집력이 떨어짐...
+	* 더 나은 버전
+	```cpp
+	class Program
+	{
+	public:
+		...
+		// public 루틴들
+		void InitializeCommandStack();
+		void PushCommand(Command command);
+		Command PopCommand();
+		void ShutdownCommandStack();
+		void InitializeReportFormattig();
+		void FormatReport(Report report);
+		void PrintReport(Report report);
+		void InitializeGlobalData();
+		void ShutdownGlobalData();
+		...
+	private:
+		...
+	};
+	```
