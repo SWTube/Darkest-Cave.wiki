@@ -148,27 +148,26 @@ private:
 ```
 
 * 잘못된 추상화를 갖는 클래스 인터페이스 예제
-```cpp
-class Program
-{
-public:
-    ...
-    // public 루틴들
-    void InitializeCommandStack();
-    void PushCommand(Command command);
-    Command PopCommand();
-    void ShutdownCommandStack();
-    void InitializeReportFormattig();
-    void FormatReport(Report report);
-    void PrintReport(Report report);
-    void InitializeGlobalData();
-    void ShutdownGlobalData();
-    ...
-private:
-    ...
-};
-```
-
+	```cpp
+	class Program
+	{
+	public:
+		...
+		// public 루틴들
+		void InitializeCommandStack();
+		void PushCommand(Command command);
+		Command PopCommand();
+		void ShutdownCommandStack();
+		void InitializeReportFormattig();
+		void FormatReport(Report report);
+		void PrintReport(Report report);
+		void InitializeGlobalData();
+		void ShutdownGlobalData();
+		...
+	private:
+		...
+	};
+	```
 	* 명령 스택이나 보고서 루틴, 전역 데이터 간의 연관성 찾기가 어려움...  일관된 추상화를 표현하고 있지 않아 응집력이 떨어짐...
 	* 더 나은 버전
 		```cpp
