@@ -11,3 +11,13 @@
 ```
 currentFont.size = 16
 ```
+
+* 라이브러리 루틴들의 집합 이미 있다면
+```
+currentFont.size = PointsToPixels(12)
+```
+
+* 더 구체적인 이름을 사용해줄 수도
+```
+currentFont.sizeInPixels = PointsToPixels(12)
+```
