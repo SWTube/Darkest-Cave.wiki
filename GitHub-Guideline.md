@@ -12,6 +12,7 @@ Other members should then pull `develop` and update their individual `feature` b
 ## Commit Message
 * categories
     * [ADD] -> added new features
+    * [CHANGE] -> changed features / codes for improvements etc.
     * [FIX] -> fixed errors such as syntax errors
     * [NEW] -> created new file
     * [REMOVE] -> removed file
