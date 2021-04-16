@@ -74,14 +74,21 @@
     * UNIX
         * `glClearBuffer*`
 1. Update variables (WIN32 feed the transformed values to the constant buffer)
-1. Bind Texture Unit (UNIX `glBindTextureUnit`)
-1. Bind Vertex Array (UNIX `glBindVertexArray`)
-1. Bind Buffers (UNIX `glBindBuffer`. bind element array buffer)
+1. **Set Render Data**
+    * WIN32
+        * `*SSetShader`
+        * `*SSetConstantBuffers`
+        * `*SSetShaderResources`
+        * `*SSetSamplers`
+    * UNIX
+        * Bind Texture Unit (UNIX `glBindTextureUnit`)
+        * Bind Vertex Array (UNIX `glBindVertexArray`)
+        * Bind Buffers (UNIX `glBindBuffer`. bind element array buffer)
 1. Render
     * WIN32
-        * set shaders and constant buffers, resources, samplers to the context
+        * `Draw` / `DrawIndexed`
     * UNIX
-        * `glDrawArrays`, `glDrawElements`)
+        * `glDrawArrays`, `glDrawElements`
 1. **Swap buffers**
     * WIN32
         * `gSwapChain->Present`
