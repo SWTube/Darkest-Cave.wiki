@@ -1,20 +1,21 @@
 # Render Process
 
 ## `Init`
-1. Set error callback (GLFW)
-2. Initialize Dependencies (GLFW)
+1. Set error callback (UNIX GLFW)
+2. Initialize Dependencies (UNIX GLFW)
 3. **Initialize Window**
 4. **Initialize Device**
 
 ### `InitWindow`
-1. Register Class (`WNDCLASSEX`)
-2. Create Window (GLFW)
-3. Set Callbacks (GLFW)
+1. Register Class (WIN32 `WNDCLASSEX`)
+2. **Create Window**
+3. Show Window (WIN32 `ShowWindow`)
+4. Set Callbacks (UNIX GLFW)
     * Window Size
     * Key
     * Char
-4. Make Context Current
-5. Initialize Dependencies (GL3W)
+4. Make Context Current (UNIX)
+5. Initialize Dependencies (UNIX GL3W)
 
 ### `InitDevice`
 1. Set up Vertices and Indices
