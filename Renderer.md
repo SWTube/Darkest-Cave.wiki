@@ -27,7 +27,7 @@
 1. Set Render Targets (WIN32 `OMSetRenderTargets`)
 1. Setup Viewport (WIN32 `RSSetViewport`)
 1. **Compile Shaders**
-1. **Define, create, set the input layout**
+1. **Define, create, set the input layout** (in UNIX, this is done after binding the buffers)
     * WIN32
         * `D3D11_INPUT_ELEMENT_DESC`
         * `CreateInputLayout`
