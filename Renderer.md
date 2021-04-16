@@ -46,10 +46,10 @@
         * `IASetVertexBuffers`
         * `IASetIndexBuffer`
     * UNIX
-        * `glBindBuffer`
+        * Bind `glBindBuffer`
+        * Store Buffers (`glNamedBufferStorage`)
 1. Set primitive topology (WIN32 `IASetPrimitiveTopology`)
 1. Create constant buffer (WIN32 `CreateBuffer`)
-1. Store Buffers (`glNamedBufferStorage`)
 1. **Load Textures**
 1. Create sample state (WIN32 `CreateSamplerState`)
 1. Initialize matrices + inject them to constant buffers
