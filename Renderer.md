@@ -14,16 +14,47 @@
     * Window Size
     * Key
     * Char
-4. Make Context Current (UNIX)
-5. Initialize Dependencies (UNIX GL3W)
 
 ### `InitDevice`
-1. Set up Vertices and Indices
-2. Create Buffer (for vertices and indices. `glCreateBuffer`)
-3. Bind Buffers (`GL_ARRAY_BUFFER` for vertices and `GL_ELEMENT_ARRAY_BUFFER` for indices. `glBindBuffer`)
-4. Store Buffers (`glNamedBufferStorage`)
-5. Compile Shaders
-6. Load Textures (lodepng)
+1. Create D3D11 Device and Make Context Current (WIN32 `D3D11CreateDevice`)
+1. **Make Context Current**
+1. Initialize Dependencies (UNIX GL3W)
+1. Obtain DXGI factory from device (WIN32 `IDXGIFactory*`)
+1. Create swap chain (WIN32 `DXGI_SWAP_CHAIN_DESC*`)
+1. Create Render Target View (WIN32 `CreateRenderTargetView`)
+1. Create Depth Stencil Texture (WIN32 `CreateTexture2D`)
+1. Create Depth Stencil View (WIN32 `CreateDepthStencilView`)
+1. Set Render Targets (WIN32 `OMSetRenderTargets`)
+1. Setup Viewport (WIN32 `RSSetViewport`)
+1. **Compile Shaders**
+1. **Define, create, set the input layout**
+    * WIN32
+        * `D3D11_INPUT_ELEMENT_DESC`
+        * `CreateInputLayout`
+        * `IASetInputLayout`
+    * UNIX
+        * `glVertexAttribPointer`
+        * `glEnableVertexAttribArray`
+1. **Set up Vertices and Indices**
+1. **Create Buffer**
+    * WIN32
+        * `CreateBuffer`
+    * UNIX
+        * `glCreateBuffers` / `glGenBuffer`
+1. **Bind / Set Buffers**
+    * WIN32
+        * `IASetVertexBuffers`
+        * `IASetIndexBuffer`
+    * UNIX
+        * `glBindBuffer`
+1. Set primitive topology (WIN32 `IASetPrimitiveTopology`)
+1. Create constant buffer (WIN32 `CreateBuffer`)
+1. Store Buffers (`glNamedBufferStorage`)
+1. **Load Textures**
+1. Create sample state (WIN32 `CreateSamplerState`)
+1. Initialize matrices + inject them to constant buffers
+    * WIN32
+        * `XMMatrixIdentity()` etc
 7. Create Textures (`glCreateTextures`)
 8. Bind Texture (`glBindTextureUnit`)
 9. Get uniform location for Texture (`glGetUniformLocation`)
@@ -33,16 +64,28 @@
 13. Generate Mipmap (`glGenerateTextureMipmap`)
 14. Get uniform location for Texture and set (`glUniform*`)
 15. Create Vertex Arrays (`glCreateVertexArrays`)
-16. Send vertex data to vertex shader (`glVertexAttribPointer`)
-    * position
-    * texture coordinate
 
 ## `Render`
-1. Clear buffer (`glClearBuffer*`)
-2. Bind Texture Unit (`glBindTextureUnit`)
-3. Bind Vertex Array (`glBindVertexArray`)
-4. Bind Buffers (`glBindBuffer`. bind element array buffer)
-5. Draw (`glDrawArrays`, `glDrawElements`)
-6. Swap buffers (`glfwSwapBuffers`)
+1. Calculate transformations (WIN32)
+1. **Clear buffer**
+    * WIN32
+        * clear back buffer `ClearRenderTargetView`
+        * clear depth buffer `ClearDepthStencilView`
+    * UNIX
+        * `glClearBuffer*`
+1. Update variables (WIN32 feed the transformed values to the constant buffer)
+1. Bind Texture Unit (UNIX `glBindTextureUnit`)
+1. Bind Vertex Array (UNIX `glBindVertexArray`)
+1. Bind Buffers (UNIX `glBindBuffer`. bind element array buffer)
+1. Render
+    * WIN32
+        * set shaders and constant buffers, resources, samplers to the context
+    * UNIX
+        * `glDrawArrays`, `glDrawElements`)
+1. **Swap buffers**
+    * WIN32
+        * `gSwapChain->Present`
+    * UNIX
+        * `glfwSwapBuffers`
 
 ## `Destroy`
