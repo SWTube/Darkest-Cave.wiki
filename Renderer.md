@@ -51,18 +51,21 @@
 1. Set primitive topology (WIN32 `IASetPrimitiveTopology`)
 1. Create constant buffer (WIN32 `CreateBuffer`)
 1. **Load Textures**
+    * WIN32
+        * `CreateShaderResourceView`
+    * UNIX
+        * Create Textures (`glCreateTextures`)
+        * Bind Texture (`glBindTextureUnit`)
+        * Get uniform location for Texture (`glGetUniformLocation`)
+        * Set Texture Parameters (`glTextureParameter*`)
+        * Store Texture (`glTextureStorage2D`)
+        * Create Image (1glTextureSubImage2D`)
+        * Generate Mipmap (`glGenerateTextureMipmap`)
+        * Get uniform location for Texture and set (`glUniform*`)
 1. Create sample state (WIN32 `CreateSamplerState`)
 1. Initialize matrices + inject them to constant buffers
     * WIN32
         * `XMMatrixIdentity()` etc
-7. Create Textures (`glCreateTextures`)
-8. Bind Texture (`glBindTextureUnit`)
-9. Get uniform location for Texture (`glGetUniformLocation`)
-10. Set Texture Parameters (`glTextureParameter*`)
-11. Store Texture (`glTextureStorage2D`)
-12. Create Image (1glTextureSubImage2D`)
-13. Generate Mipmap (`glGenerateTextureMipmap`)
-14. Get uniform location for Texture and set (`glUniform*`)
 15. Create Vertex Arrays (`glCreateVertexArrays`)
 
 ## `Render`
