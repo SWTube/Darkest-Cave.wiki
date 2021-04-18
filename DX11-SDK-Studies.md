@@ -121,24 +121,7 @@ HRESULT InitDevice()
     ...
 
     // Obtain DXGI factory from device (since we used nullptr for pAdapter above)
-    IDXGIFactory1* dxgiFactory = nullptr;
-    {
-        IDXGIDevice* dxgiDevice = nullptr;
-        hr = g_pd3dDevice->QueryInterface( __uuidof(IDXGIDevice), reinterpret_cast<void**>(&dxgiDevice) );
-        if (SUCCEEDED(hr))
-        {
-            IDXGIAdapter* adapter = nullptr;
-            hr = dxgiDevice->GetAdapter(&adapter);
-            if (SUCCEEDED(hr))
-            {
-                hr = adapter->GetParent( __uuidof(IDXGIFactory1), reinterpret_cast<void**>(&dxgiFactory) );
-                adapter->Release();
-            }
-            dxgiDevice->Release();
-        }
-    }
-    if (FAILED(hr))
-        return hr;
+    ...
 
     // Create swap chain
     IDXGIFactory2* dxgiFactory2 = nullptr;
@@ -398,6 +381,7 @@ void Render()
 
     // Present the information rendered to the back buffer to the front buffer (the screen)
         // the exact time swap happens is unknown. it is defined by the GPU drivers
+        // occurs in async method
     g_pSwapChain->Present( 0, 0 );
 }
 ```
