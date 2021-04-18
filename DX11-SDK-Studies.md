@@ -385,3 +385,284 @@ void Render()
     g_pSwapChain->Present( 0, 0 );
 }
 ```
+
+## `WndProc`
+```cpp
+// callback function
+LRESULT CALLBACK WndProc( HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam )
+{
+    ...
+    switch( message )
+    {
+    ...
+    case WM_DESTROY:
+        // sends WM_QUIT
+        PostQuitMessage( 0 );
+        break;
+
+        // Note that this tutorial does not handle resizing (WM_SIZE) requests,
+        // so we created the window without the resize border.
+    ...
+    }
+
+    return 0;
+}
+```
+
+## `CleanupDevice()`
+```cpp
+void CleanupDevice()
+{
+    if( g_pImmediateContext ) g_pImmediateContext->ClearState();
+
+    if( g_pVertexBuffer ) g_pVertexBuffer->Release();
+    if( g_pVertexLayout ) g_pVertexLayout->Release();
+    if( g_pVertexShader ) g_pVertexShader->Release();
+    if( g_pPixelShader ) g_pPixelShader->Release();
+    if( g_pRenderTargetView ) g_pRenderTargetView->Release();
+    if( g_pSwapChain1 ) g_pSwapChain1->Release();
+    if( g_pSwapChain ) g_pSwapChain->Release();
+    if( g_pImmediateContext1 ) g_pImmediateContext1->Release();
+    if( g_pImmediateContext ) g_pImmediateContext->Release();
+    if( g_pd3dDevice1 ) g_pd3dDevice1->Release();
+    if( g_pd3dDevice ) g_pd3dDevice->Release();
+}
+```
+
+# Tutorial 3
+## Global Variables
+```cpp
+...
+// constant buffer
+ID3D11Buffer*           g_pConstantBuffer = nullptr;
+// no need to use XMMATRIX
+// needs to be 4 x 4 matrix
+XMMATRIX                g_World;
+XMMATRIX                g_View;
+XMMATRIX                g_Projection;
+```
+
+## `InitDevice`
+```cpp
+HRESULT InitDevice()
+{
+    ...
+    // Define the input layout
+    D3D11_INPUT_ELEMENT_DESC layout[] =
+    {
+        { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+        { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+    };
+    UINT numElements = ARRAYSIZE( layout );
+
+    // Create the input layout
+    hr = g_pd3dDevice->CreateInputLayout( layout, numElements, pVSBlob->GetBufferPointer(),
+                                          pVSBlob->GetBufferSize(), &g_pVertexLayout );
+    pVSBlob->Release();
+    if( FAILED( hr ) )
+        return hr;
+
+    // Set the input layout
+    g_pImmediateContext->IASetInputLayout( g_pVertexLayout );
+    ...
+    
+    // Create vertex buffer
+        // this is not NDC. this is real coordinate.
+        // real coordinate will differ by position of camera
+    SimpleVertex vertices[] =
+    {
+        { XMFLOAT3( -1.0f, 1.0f, -1.0f ), XMFLOAT4( 0.0f, 0.0f, 1.0f, 1.0f ) },
+        { XMFLOAT3( 1.0f, 1.0f, -1.0f ), XMFLOAT4( 0.0f, 1.0f, 0.0f, 1.0f ) },
+        { XMFLOAT3( 1.0f, 1.0f, 1.0f ), XMFLOAT4( 0.0f, 1.0f, 1.0f, 1.0f ) },
+        { XMFLOAT3( -1.0f, 1.0f, 1.0f ), XMFLOAT4( 1.0f, 0.0f, 0.0f, 1.0f ) },
+        { XMFLOAT3( -1.0f, -1.0f, -1.0f ), XMFLOAT4( 1.0f, 0.0f, 1.0f, 1.0f ) },
+        { XMFLOAT3( 1.0f, -1.0f, -1.0f ), XMFLOAT4( 1.0f, 1.0f, 0.0f, 1.0f ) },
+        { XMFLOAT3( 1.0f, -1.0f, 1.0f ), XMFLOAT4( 1.0f, 1.0f, 1.0f, 1.0f ) },
+        { XMFLOAT3( -1.0f, -1.0f, 1.0f ), XMFLOAT4( 0.0f, 0.0f, 0.0f, 1.0f ) },
+    };
+    ...
+    // Create index buffer
+    WORD indices[] =
+    {
+        3,1,0,
+        2,1,3,
+
+        0,5,4,
+        1,5,0,
+
+        3,4,7,
+        0,4,3,
+
+        1,6,5,
+        2,6,1,
+
+        2,7,6,
+        3,7,2,
+
+        6,4,5,
+        7,4,6,
+    };
+    ...
+    bd.ByteWidth = sizeof( WORD ) * 36;        // 36 vertices needed for 12 triangles in a triangle list
+    bd.BindFlags = D3D11_BIND_INDEX_BUFFER;
+    ...
+    // Set index buffer
+        // 16 bit unsigned integer
+        // if 32 bit, then DWORD instead of WORD
+    g_pImmediateContext->IASetIndexBuffer( g_pIndexBuffer, DXGI_FORMAT_R16_UINT, 0 );
+    ...
+    // Create the constant buffer
+        // read-only parameter sent to shader
+        // must be 16 bit aligned
+    bd.Usage = D3D11_USAGE_DEFAULT;
+    bd.ByteWidth = sizeof(ConstantBuffer);
+    bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+    bd.CPUAccessFlags = 0;
+    hr = g_pd3dDevice->CreateBuffer( &bd, nullptr, &g_pConstantBuffer );
+    ...
+
+    // Initialize the world matrix
+    g_World = XMMatrixIdentity();
+
+    // Initialize the view matrix
+        // camera
+    // position of eye
+    XMVECTOR Eye = XMVectorSet( 0.0f, 1.0f, -5.0f, 0.0f );
+    // where the camera facing
+    XMVECTOR At = XMVectorSet( 0.0f, 1.0f, 0.0f, 0.0f );
+    // the position where the camera's head is pointing
+    XMVECTOR Up = XMVectorSet( 0.0f, 1.0f, 0.0f, 0.0f );
+    g_View = XMMatrixLookAtLH( Eye, At, Up );
+
+    // Initialize the projection matrix
+        // 1. provides / removes perspective
+        // 2. normalizes coordinates
+    g_Projection = XMMatrixPerspectiveFovLH( XM_PIDIV2, width / (FLOAT)height, 0.01f, 100.0f );
+
+    return S_OK;
+}
+```
+
+## Shader
+```hlsl
+//--------------------------------------------------------------------------------------
+// Constant Buffer Variables
+//--------------------------------------------------------------------------------------
+    // b0 ~ b7. slot number
+    // memory structure must be the same as the one defined in the application
+cbuffer ConstantBuffer : register( b0 )
+{
+    // matrix: 4x4. 64 byte
+    matrix World;
+    matrix View;
+    matrix Projection;
+}
+
+//--------------------------------------------------------------------------------------
+struct VS_OUTPUT
+{
+    float4 Pos : SV_POSITION;
+    float4 Color : COLOR0;
+};
+
+//--------------------------------------------------------------------------------------
+// Vertex Shader
+//--------------------------------------------------------------------------------------
+VS_OUTPUT VS( float4 Pos : POSITION, float4 Color : COLOR )
+{
+    VS_OUTPUT output = (VS_OUTPUT)0;
+    // if World is not transposed, mul is impossible
+    output.Pos = mul( Pos, World );
+    // translation of above statement:
+        // output.Pos.x = dot(Pos.xyzw, World._m00_m01_m02_m03);
+        // output.Pos.y = dot(Pos.xyzw, World._m10_m11_m12_m13);
+        // output.Pos.z = dot(Pos.xyzw, World._m20_m21_m22_m23);
+        // output.Pos.w = dot(Pos.xyzw, World._m30_m31_m32_m33);
+        // dot must be implemented by GPU
+    output.Pos = mul( output.Pos, View );
+    output.Pos = mul( output.Pos, Projection );
+    output.Color = Color;
+    return output;
+}
+
+
+//--------------------------------------------------------------------------------------
+// Pixel Shader
+//--------------------------------------------------------------------------------------
+float4 PS( VS_OUTPUT input ) : SV_Target
+{
+    return input.Color;
+}
+```
+
+## `Render`
+```cpp
+void Render()
+{
+    // Update our time
+    static float t = 0.0f;
+    
+    // check GPU
+    if( g_driverType == D3D_DRIVER_TYPE_REFERENCE )
+    {
+        t += ( float )XM_PI * 0.0125f;
+    }
+    else
+    {
+        static ULONGLONG timeStart = 0;
+        ULONGLONG timeCur = GetTickCount64();
+        if( timeStart == 0 )
+            timeStart = timeCur;
+        t = ( timeCur - timeStart ) / 1000.0f;
+    }
+
+    //
+    // Animate the cube
+    //
+    g_World = XMMatrixRotationY( t );
+
+    //
+    // Clear the back buffer
+    //
+    g_pImmediateContext->ClearRenderTargetView( g_pRenderTargetView, Colors::MidnightBlue );
+
+    //
+    // Update variables
+    //
+    ConstantBuffer cb;
+    // why transpose?
+        // recent CPUs are SIMD. single instruction multiple data
+        // GPUs follow SIMD.
+        // if B = A * M where A is 1x2 vector and M is 2x2 matrix,
+        // A = (x, y)
+        // M = (m00, m01
+        //      m10, m11)
+        // B.x = A.x * m00 + A.y * m10
+        // B.y = A.x * m01 + A.y * m11
+        // according to SIMD, operation above consumes too much computation
+        // so transpose M
+        // M_T = (m00, m10
+        //        m01, m11)
+        // now, x and y can be multiplied to m00 and m10 at the same time
+            // x * m00 + y * m10
+            // GPU and CPU supports this (dot production)
+    cb.mWorld = XMMatrixTranspose( g_World );
+    cb.mView = XMMatrixTranspose( g_View );
+    cb.mProjection = XMMatrixTranspose( g_Projection );
+    // in DX12, you can't change the state easily unlike in DX11
+    g_pImmediateContext->UpdateSubresource( g_pConstantBuffer, 0, nullptr, &cb, 0, 0 );
+
+    //
+    // Renders a triangle
+    //
+    g_pImmediateContext->VSSetShader( g_pVertexShader, nullptr, 0 );
+    g_pImmediateContext->VSSetConstantBuffers( 0, 1, &g_pConstantBuffer );
+    g_pImmediateContext->PSSetShader( g_pPixelShader, nullptr, 0 );
+    g_pImmediateContext->DrawIndexed( 36, 0, 0 );        // 36 vertices needed for 12 triangles in a triangle list
+
+    //
+    // Present our back buffer to our front buffer
+    //
+    g_pSwapChain->Present( 0, 0 );
+}
+```
