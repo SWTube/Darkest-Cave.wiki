@@ -397,6 +397,7 @@ void Render()
     g_pImmediateContext->Draw( 3, 0 );
 
     // Present the information rendered to the back buffer to the front buffer (the screen)
+        // the exact time swap happens is unknown. it is defined by the GPU drivers
     g_pSwapChain->Present( 0, 0 );
 }
 ```
