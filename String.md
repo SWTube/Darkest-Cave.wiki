@@ -8,6 +8,48 @@ The class `String` provides support for strings in the engine. `String` is used 
 |`String`|`String`|
 
 # Member functions
+
+|Name|Description|
+|---|---|
+|[(constructor)](#user-content-constructor)|constructs a `String`<br>(public member function)|
+|[(destructor)](#user-content-destructor)|destroys the string, deallocating internal storage if used<br>(public member function)|
+|[`operator=`](#user-content-operator)|assigns values to the string<br>(public member function)|
+
+* Element access
+
+|Name|Description|
+|---|---|
+|[`GetCString`](#user-content-getcstring)|returns a non-modifiable standard C character array version of the string<br>(public member function)|
+
+* Capacity
+
+|Name|Description|
+|---|---|
+|[`GetLength`](#user-content-getlength)|returns the number of characters<br>(public member function)|
+
+* Operations
+
+|Name|Description|
+|---|---|
+|[`RemoveAt`](#user-content-removeat)|removes characters<br>(public member function)|
+|[`Append`](#user-content-append)|appends characters to the end<br>(public member function)|
+|[`operator+=`](#user-content-operator)|appends characters to the end<br>(public member function)|
+|[`operator+`](#user-content-operator)|concatenates two strings<br>(public member function)|
+
+* Search
+
+|Name|Description|
+|---|---|
+|[`IndexOf`](#user-content-indexof)|find characters in the string<br>(public member function)|
+|[`LastIndexOf`](#user-content-lastindexof)|find the last occurrence of a substring<br>(public member function)|
+
+* Non-member functions
+	* Input / output
+
+|Name|Description|
+|---|---|
+|[`operator<<`](#user-content-operator)|performs stream output on strings<br>(function)|
+
 ### Constructor
 ```cpp
 String();						// (1)
@@ -62,13 +104,6 @@ Output:
 C-style
 Hello
 ```
-
-### Destructor
-```
-virtual ~String();
-```
-
-Destroys the string, deallocating internal storage if used.
 
 ### `operator=`
 ```cpp
