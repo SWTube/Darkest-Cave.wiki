@@ -570,4 +570,50 @@ Output:
 no "a" in "test"
 ```
 
-## Non-member functions
+# Non-member functions
+## Input / Output
+### `operator<<`
+```cpp
+std::ostream& operator<<(std::ostream& os, const cave::String& str);
+```
+
+Behaves as a [FormattedOutputFunction](https://en.cppreference.com/w/cpp/named_req/FormattedOutputFunction). After constructing and checking the sentry object, determines the output format padding as follows:
+1. If `str.GetLength()` is not less than `os.width()`, uses the range `[0, str.GetLength())` as-is
+2. Otherwise, if (`os.flags()` & `ios_base::adjustfield`) == `ios_base::left`, places `os.width() - str.GetLength()` copies of the `os.fill()` character after the character sequence.
+3. Otherwise, places `os.width() - str.size()` copies of the `os.fill()` character before the character sequence.
+
+Then stored each character from the resulting sequence (the contents of `str` plus padding) to the output stream `os` as if by calling `os.rdbuf()->sputn(seq, n)`, where `n=std::max(os.width(), str.GetLength())`
+
+Finally, calls `os.width(0)` to cancel the effects of `std::setw`, if any.
+
+#### Parameters
+|Parameters|Description|
+|---|---|
+|`os`|a character output stream|
+|`is`|a character input stream|
+|`str`|the string to be inserted|
+
+#### Return value
+```cpp
+os
+```
+
+#### Example
+```cpp
+#include <iostream>
+#include <sstream>
+
+#include "String/String.h"
+ 
+int main()
+{
+    cave::String greeting = "Hello, whirled!";
+
+    std::cout << greeting << '\n';
+}
+```
+
+Output:
+```
+Hello, whirled!
+```
