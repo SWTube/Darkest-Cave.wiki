@@ -1,18 +1,18 @@
-# `String`
+# `cave::String`
 * defined in header `"String/String.h"`
 
-The class `String` provides support for strings in the engine. `String` is used to store characters dynamically as `std::string`.
+The class `cave::String` provides support for strings in the engine. `cave::String` is used to store characters dynamically as `std::string`.
 
 |Type |Definition  |
 |-----|------------|
-|`String`|`String`|
+|`cave::String`|`cave::String`|
 
 # Member functions
 
 |Name|Description|
 |---|---|
-|[(constructor)](#user-content-constructor)|constructs a `String`<br>(public member function)|
-|[(destructor)](#user-content-destructor)|destroys the string, deallocating internal storage if used<br>(public member function)|
+|[(constructor)](#user-content-constructor)|constructs a `cave::String`<br>(public member function)|
+|(destructor)|destroys the string, deallocating internal storage if used<br>(public member function)|
 |[`operator=`](#user-content-operator)|assigns values to the string<br>(public member function)|
 
 * Element access
@@ -43,6 +43,12 @@ The class `String` provides support for strings in the engine. `String` is used 
 |[`IndexOf`](#user-content-indexof)|find characters in the string<br>(public member function)|
 |[`LastIndexOf`](#user-content-lastindexof)|find the last occurrence of a substring<br>(public member function)|
 
+* Constants
+
+|Name|Description|
+|---|---|
+|[`NPOS`](#user-content-NPOS)[static]|special value. The exact meaning depends on the context<br>(public static member constant)|
+
 * Non-member functions
 	* Input / output
 
@@ -65,8 +71,8 @@ Constructs new string from a variety of data sources
 #### Paramters
 |Parameters|Description|
 |---|---|
-|`s`|pointer to an array of characters to use as source to initialize the string with
-|`other`|another string to use as source to initialize the string with
+|`s`|pointer to an array of characters to use as source to initialize the string with|
+|`other`|another string to use as source to initialize the string with|
 
 #### Complexity
 1. Constant
@@ -105,7 +111,7 @@ C-style
 Hello
 ```
 
-### `operator=`
+### `cave::String::operator=`
 ```cpp
 String& operator=(const String& str);	// (1)
 String& operator=(const char* s);		// (2)
@@ -140,7 +146,7 @@ int main()
 	cave::String str1;
 	cave::String str2("alpha");
 
-	// (1) operator=(const String&);
+	// (1) operator=(const cave::String&);
 	str1 = str2;
 	std::cout << str1 << ' '	// "alpha"
 			  << str2 << '\n';	// "alpha"
@@ -160,12 +166,47 @@ beta
 ```
 
 ## Element Access
+### `cave::String::GetCString`
+```cpp
 const char* GetCString() const;
-int IndexOf(const char* s);
-		int LastIndexOf(const char* s);
+```
+
+Returns a pointer to a null-terminated character array with data equivalend to those stored in the string.
+Writing to the character array access through `GetCString()` is undefined behavior.
+
+#### Parameters
+(none)
+
+#### Return values
+Pointer to the underlying character storage.
+
+#### Complexity
+Constant
+
+#### Notes
+The pointer obtained from `GetCString()` may only be treated as a pointer to a null-terminated character string if the string object does not contain other null characters.
+
+#### Example
+```cpp
+#include <cstring>
+
+#include "String/String.h"
+
+int main()
+{
+	cave::String const s("Hello");
+	assert(s.GetLength() == std::strlen(s.GetCString()));
+	assert('\0' == *(s.GetCString() + s.GetLength()));
+
+	return 0;
+}
+```
+
 ## Iterators
+
+
 ## Capacity
-### `GetLength()`
+### `cave::String::GetLength()`
 ```cpp
 size_t GetLength() const;
 ```
@@ -198,14 +239,335 @@ int main()
 }
 ```
 
-### Operations
+## Operations
+### `cave::String::RemoveAt`
+```cpp
+bool RemoveAt(size_t index);
+```
+
+Removes specified characters from the string.
+Removes the character at `index`
+
+#### Parameters
+|Parameters|Description|
+|---|---|
+|`index`|index to the character to remove|
+
+#### Return value
+`true` if removal was successful, `false` if otherwise.
+
+#### Example
+```cpp
+#include "String/String.h"
+
+int main()
+{
+	cave::String s = "This is an example";
+	std::cout << s << '\n';
+
+	s.RemoveAt(0);	// Remove 'T'
+	std::cout << s << '\n';
+
+	return 0;
+}
+```
+
+Output:
+```
+This is an example
+his is an example
+```
+
+### `cave::String::Append`
+```cpp
 void Append(const char* s);
-String operator+(const String& other) const;
-bool RemoveAt(size_t i);
+```
+
+Appends additional characters to the string.
+Appends the null-terminated character string pointed to by `s`. The length of the string is determined by the first null character using `strlen(s)`.
+
+#### Parameters
+|Parameters|Description|
+|---|---|
+|`s`|pointer to the character string to append|
+
+#### Return value
+```cpp
+*this
+```
+
+#### Complexity
+Linear in size of `s`
+
+#### Example
+```cpp
+#include "String/String.h
+
+int main()
+{
+	cave::String str = "string";
+	const char* cPtr = "C-string";
+	const char cArr[] = "Two and one";
+
+	cave::String output;
+
+	// Append a whole C-string
+	output.append(cPtr);
+	std::cout << output << '\n';
+
+	return 0;
+}
+```
+
+Output:
+```
+C-string
+```
+
+### `cave::String::operator+=`
+```cpp
+String& operator+=(const String& str);	// (1)
+String& operator+=(const char* s);		// (2)
+```
+
+Appends additional characters to the string.
+1. Appends string `str`
+2. Appends the null-terminated character string pointed to by `s`
+
+#### Parameters
+|Parameters|Description|
+|---|---|
+|`str`|string to append|
+|`s`|pointer a null-terminated character string to append|
+
+#### Return value
+```cpp
+*this
+```
+
+#### Complexity
+1. Linear in size of `str`
+2. Linear in size of `s`
+
+#### Example
+```cpp
+#include "String/String.h"
+
+int main()
+{
+	cave::String str;
+	std::cout << str << '\n';	// empty string
+
+	str += "This";
+   std::cout << str << '\n';
+ 
+   str += cave::String(" is a");
+   std::cout << str << '\n';
+ 
+   str += {' ','s','t','r','i','n','g','.'};
+   std::cout << str << '\n';
+}
+```
+
+Output:
+```
+
+This
+This is a
+This is a string.
+```
+
+### `cave::String::operator+`
+```cpp
+String operator+(const String& rhs) const;
+```
+
+Returns a string containing characters from itself followed by the characters from `rhs`.
+
+#### Parameters
+|Parameters|Description|
+|---|---|
+|`rhs`|string|
+
+#### Return value
+A string containing the characters from itself followed by the characters from `rhs`.
+
+#### Example
+```cpp
+#include <iostream>
+
+#include "String/String.h"
+ 
+int main()
+{
+    cave::String s1 = "Hello";
+    cave::String s2 = "world";
+    std::cout << s1 + ' ' + s2 + "!\n";
+}
+```
+
+Output:
+```
+Hello world!
+```
+
+### `cave::String::operator==`
+```cpp
 bool operator==(const String& rhs) const;
-String& operator+=(const String& rhs);
-String& operator+=(const char* rhs);
-void ToLower();
-void ToUpper();
-### Search
-### Non-member functions
+```
+
+Compares the contents the string with another string.
+* Two strings are equal if both the size of itself and `rhs` are equal and each character of itself has equivalent character in `rhs` at the same position.
+
+Compares itself with another `String` objects
+
+#### Parameters
+|Parameters|Description|
+|---|---|
+|`rhs`|string whose contents to compare|
+
+#### Return value
+`true` if the corresponding comparison holds, `false` otherwise.
+
+#### Complexity
+Linear in the size of the strings.
+
+## Search
+### `cave::String::IndexOf`
+```cpp
+int32_t IndexOf(const char* s);
+```
+
+Finds the first substring equal to the given character sequence.
+
+Finds the first substring equal to the character string pointed to by `s`. The length of the string is determined by the first null character using `strlen(s)`
+
+#### Parameters
+|Parameters|Description|
+|---|---|
+|`s`|pointer to a character string to search for|
+
+#### Return value
+Position of the first character of the found substring or [`NPOS`](#user-content-NPOS) if no such substring is found.
+
+#### Example
+```cpp
+#include <iostream>
+
+#include "String/String.h"
+
+void Print(size_t n, cave::String const &s)
+{
+    if (n == -1)
+	{
+        std::cout << "not found\n";
+    }
+	else
+	{
+        std::cout << "found" << &s.GetCString()[n] << '\n';
+    }
+}
+ 
+int main()
+{
+    size_t n;
+    cave::String const s = "This is a string";
+ 
+    // search from beginning of string
+    n = s.IndexOf("is");
+    Print(n, s);
+}
+```
+
+Output:
+```
+found: is is a string
+```
+
+### `cave::String::LastIndexOf`
+```cpp
+int32_t LastIndexOf(const char* s);
+```
+
+Finds the last substring equal to the given character sequence.
+
+Finds the last substring equal to the character string pointed to by `s`. The length of the string is determined by the first null character using `strlen(s)`.
+
+#### Parameters
+|Parameters|Description|
+|---|---|
+|`s`|pointer to a character string to search for|
+
+#### Return value
+Position of the first character of the found substring or [`NPOS`](#user-content-NPOS) if no such substring is found. Note that this is an offset from the string of the string, not the end.
+
+If searching for an empty string(`str.GetLength()` is zero), [`NPOS`](#user-content-NPOS) is always returned.
+
+#### Example
+```cpp
+#include <iostream>
+
+#include "String/String.h"
+
+void Print(size_t n, cave::String const &s)
+{
+    if (n == -1)
+	{
+        std::cout << "not found\n";
+    }
+	else
+	{
+        std::cout << "found: \"" << &s.GetCString()[n] << "\" at " << n << '\n';
+    }
+}
+ 
+int main()
+{
+    cave::size_t n;
+    cave::String const s = "This is a string";
+ 
+    // search backwards from end of string
+    n = s.LastIndexOf("is");
+    Print(n, s);
+}
+```
+
+Output:
+```
+found: "is a string" at 5
+```
+
+## Constants
+### `cave::String::NPOS`
+```cpp
+static constexpr size_t NPOS = -1ul;
+```
+
+This is a special value equal to the maximum value representable by the type `size_t`. The exact meaning depends on context, but it is generally used either as end of string indicator by functions that expects a string index or as the error indicator by the functions that return a string index.
+
+#### Note
+Although the definition uses `-1`, `size_t` is an unsigned integer type, and the value of `NPOS` is the largest positive value it can hold, due to [signed-to-unsigned implicit conversion](https://en.cppreference.com/w/cpp/language/implicit_conversion#Integral_conversions). This is a portable way to specify the largest value of any unsigned type.
+
+#### Example
+```cpp
+#include <iostream>
+
+#include "String/String.h"
+ 
+int main()
+{
+    // string search functions return npos if nothing is found
+    cave::String s = "test";
+    if(s.IndexOf("a") == cave::String::NPOS)
+	{
+        std::cout << "no \"a\" in \"test\"\n";
+	}
+}
+```
+
+Output:
+```
+no "a" in "test"
+```
+
+## Non-member functions
