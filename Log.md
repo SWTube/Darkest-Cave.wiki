@@ -1,13 +1,16 @@
-# `LogManager`
-* defined in header `"Debug/LogManager.h"`
+# `Log`
+* defined in header `"Debug/Log.h"`
 
-The class `LogManager` provides support for logging messages in the engine. `LogManager` is used to print log messages to console output
+The class `Log` provides support for logging messages in the engine. `Log` is used to print log messages to console output
 
 ## Global objects
 
 |Type |Definition  |
 |-----|------------|
 |`Log`|`LogManager`|
+|`MAX_BUFFER`|255|
+|`eLogVerbosity`|`All`<br>`Verbose`<br>`Debug`<br>`Info`<br>`Warn`<br>`Error`<br>`Assert`|
+|`eLogChannel`|`GRAPHICS = 0x00`<br>`PHYSICS = 0x20`<br>`AUDIO = 0x40`<br>`AI = 0x60`<br>`GAMEPLAY = 0x80`<br>`CORE = 0xa0`<br>`CORE_MODULE = 0xa1`<br>`CORE_UNIT_TEST = 0xa2`<br>`CORE_MEMORY = 0xa3`<br>`CORE_MATH = 0xa4`<br>`CORE_STRING = 0xa5`<br>`CORE_LOCALIZATION = 0xa6`<br>`CORE_PARSER = 0xa7`<br>`CORE_PROFILE = 0xa8`<br>`CORE_ENGINE_CONFIG = 0xa9`<br>`CORE_RNG = 0xaa`<br>`CORE_OBJECT = 0xab`<br>`CORE_THREAD = 0xac`<br>`CORE_CONTAINER = 0xad`<br>`CORE_FILE_SYSTEM = 0xae`<br>`CORE_TIMER = 0xaf`<br>`CORE_RESOURCE_MANAGER = 0xb0|
 
 ## Member functions
 ### `SetVerbosity`
