@@ -417,7 +417,7 @@ static void Assert(
 * WIN32
 	* Prints assert log message to Win32 debug console.
 * UNIX
-	* Prints assert log message in red color to corresponding channel's `stdout`.
+	* Prints assert log message in cyan color to corresponding channel's `stdout`.
 
 
 #### Example
@@ -455,7 +455,7 @@ static void AssertF(
 * WIN32
 	* Prints formatted assert log message to Win32 debug console.
 * UNIX
-	* Prints formatted assert log message in red color to corresponding channel's `stdout`.
+	* Prints formatted assert log message in cyan color to corresponding channel's `stdout`.
 
 #### Example
 * Samples/Main.cpp
