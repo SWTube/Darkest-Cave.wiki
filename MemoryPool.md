@@ -18,17 +18,17 @@ The class `cave::MemoryPool` provides support for memory allocation and manageme
 
 |Name|Description|
 |---|---|
-|[`GetFreeMemorySize`](#user-content-getfreememorysize)|returns the available memory size<br>(public member function)|
-|[`GetCurrentStorage`](#user-content-getcurrentstorage)|returns the size of memory being used<br>(public member function)|
-|[`GetMaxNumDataBlocks`](#user-content-getcurrentstorage)|returns the maximum number of data blocks<br>(public member function)|
-|[`GetPoolSize`](#user-content-getpoolsize)|returns the size of the pool<br>(public member function)|
+|[`GetFreeMemorySize`](#user-content-cavememorypoolgetfreememorysize)|returns the available memory size<br>(public member function)|
+|[`GetCurrentStorage`](#user-content-cavememorypoolgetcurrentstorage)|returns the size of memory being used<br>(public member function)|
+|[`GetMaxNumDataBlocks`](#user-content-cavememorypoolgetcurrentstorage)|returns the maximum number of data blocks<br>(public member function)|
+|[`GetPoolSize`](#user-content-cavememorypoolgetpoolsize)|returns the size of the pool<br>(public member function)|
 
 * Operations
 
 |Name|Description|
 |---|---|
-|[`Allocate`](#user-content-allocate)|returns a memory of given size<br>(public member function)|
-|[`Deallocate`](#user-content-deallocate)|retrieves the memory of given size<br>(public member function)|
+|[`Allocate`](#user-content-cavememorypoolallocate)|returns a memory of given size<br>(public member function)|
+|[`Deallocate`](#user-content-cavememorypooldeallocate)|retrieves the memory of given size<br>(public member function)|
 
 ### Constructor
 ```cpp
@@ -71,10 +71,43 @@ constexpr size_t GetFreeMemorySize() const;
 (none)
 
 #### Return value
-Size of available memories
+Size of available memories in bytes
 
 #### Complexity
 Constant
+
+#### Example
+* Samples/Main.cpp
+```cpp
+#include "Memory/MemoryPool.h"
+
+int main()
+{
+    cave::MemoryPool memoryPool(1024ul);
+	assert(memoryPool.GetFreeMemorySize() == 1024ul);
+
+	void* oneByte = memoryPool.Allocate(1);
+	assert(memoryPool.GetFreeMemorySize() == 1023ul);
+
+    return 0;
+}
+```
+
+### `cave::MemoryPool::GetCurrentStorage()`
+```cpp
+size_t GetCurrentStorage() const;
+```
+
+* Returns the size of memory being used
+
+#### Parameters
+(none)
+
+#### Return value
+Size of memory being used
+
+#### Complexity
+Linear to number of data blocks
 
 #### Example
 * Samples/Main.cpp
