@@ -50,10 +50,10 @@ Linear in smallest exponent of 2 that is larger than the pool size.
 #include "Memory/MemoryPool.h"
 
 int main()
-{
-	{
-		cave::MemoryPool memoryPool(1024ul);
-	}
+{    
+    {
+        cave::MemoryPool memoryPool(1024ul);
+    }
 
 	return 0;
 }
@@ -84,10 +84,10 @@ Constant
 int main()
 {
     cave::MemoryPool memoryPool(1024ul);
-	assert(memoryPool.GetFreeMemorySize() == 1024ul);
+    assert(memoryPool.GetFreeMemorySize() == 1024ul);
 
-	void* oneByte = memoryPool.Allocate(1);
-	assert(memoryPool.GetFreeMemorySize() == 1023ul);
+    void* oneByte = memoryPool.Allocate(1);
+    assert(memoryPool.GetFreeMemorySize() == 1023ul);
 
     return 0;
 }
