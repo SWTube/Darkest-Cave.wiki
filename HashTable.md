@@ -35,7 +35,7 @@ Internally, the elements are not sorted in any particular order, but organized i
 |Name|Description|
 |---|---|
 |[`At`](#user-content-at)|access specified element with bounds checking <br>(public member function)|
-|[`operator[]`](#user-content-cavehashtableoperator)|access or insert specified element<br>(public member function)|
+|[`operator[]`](#user-content-cavehashtableoperator-1)|access or insert specified element<br>(public member function)|
 |[`Find`](#user-content-cavehashtablefind)|finds element with specific key<br>(public member function)|
 |[`Contains`](#user-content-cavehashtablecontains)|checks if the container contains element with specific key<br>(public member function)|
 
