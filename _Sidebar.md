@@ -1,1 +1,1 @@
-* Home
+* [Home](https://github.com/SWTube/Darkest-Cave/wiki)
