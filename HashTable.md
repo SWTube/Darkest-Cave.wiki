@@ -157,20 +157,19 @@ Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:574 :	
 
 ### `cave::HashTable::operator=`
 ```cpp
-String& operator=(const String& str);	// (1)
-String& operator=(const char* s);		// (2)
+HashTable& operator=(const HashTable& other);	(1)
+HashTable& operator=(HashTable&& other);	(2)
 ```
 
-Replaces the contents of the string
-1. Replaces the contents with a copy of `str`
-2. Replaces the contents with those of null-terminated character string pointed to by `s`
+Replaces the contents of the container. 
+1. Copy assignment operator. Replaces the contents with a copy of the contents of `other`.
+2. Move assignment operator. Replaces the contents with those of `other` using move semantics (i.e. the data in other is moved from other into this container). `other` is in a valid but unspecified state afterwards.
 
 #### Parameters
 
 |Parameters|Description|
 |---|---|
-|`str`|string to be used as source to initialize the string with|
-|`s`|pointer to a null-terminated character string to use as source to initialize the string with|
+|`other`|another container to use as data source|
 
 #### Return value
 ```cpp
@@ -178,8 +177,8 @@ Replaces the contents of the string
 ```
 
 #### Complexity
-1. Linear in size of `str`
-2. Linear in size of `s`
+1. Linear in size of `*this` and `other`.
+2. Linear in size of `*this`.
 
 #### Example
 ```cpp
