@@ -41,6 +41,11 @@ Internally, the elements are not sorted in any particular order, but organized i
 
 * Bucket interface
 
+|Name|Description|
+|---|---|
+|[`GetBucketCount`](#user-content-cavehashtablegetbucketcount)|returns the number of buckets<br>(public member function)|
+|[`GetBucketSize`](#user-content-cavehashtablegetbucketsize)|returns the number of elements in specific bucket<br>(public member function)|
+
 * Hash policy
 
 * Observers
@@ -1080,7 +1085,6 @@ Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Con
 Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:810 :		Lookup Success
 ```
 
-
 ### `cave::HashTable::Contains`
 
 ```cpp
@@ -1179,3 +1183,47 @@ Possible output:
 Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:755 :	====Lookup Test====
 Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:810 :		Lookup Success
 ```
+
+## Bucket Interface
+
+### `cave::HashTable::GetBucketCount`
+
+```cpp
+constexpr size_t GetBucketCount() const;
+```
+
+Returns the number of buckets in the container.
+
+#### Parameters
+
+(none)
+
+#### Return value
+
+The number of buckets in the container. 
+
+#### Complexity
+
+Constant.
+
+### `cave::HashTable::GetBucketSize`
+
+```cpp
+size_t GetBucketSize(size_t index) const;
+```
+
+Returns the number of elements in the bucket with index `index`.
+
+#### Parameters
+
+|Parameters|Description|
+|---|---|
+|`index`|the index of the bucket to examine|
+
+#### Return value
+
+The number of elements in the bucket `index`.
+
+#### Complexity
+
+Linear in the size of the bucket `index`.
