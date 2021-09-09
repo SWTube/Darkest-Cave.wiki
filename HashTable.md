@@ -780,138 +780,201 @@ Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Con
 
 ## Lookup
 
+### `cave::HashTable::At`
+
+```cpp
+void* At(const void* key);		(1)
+const void* At(const void* key) const;	(2)
+```
+
+Returns a reference to the mapped value of the element with key equivalent to `key`. If no such element exists, returns `nullptr`.
+
+#### Parameters
+
+|Parameters|Description|
+|---|---|
+|`key`|the key of the element to find|
+
+#### Return value
+
+Pointer to the mapped value of the requested element. `nullptr` when there is no element.
+
+#### Complexity
+
+Average case: O(1), worst case O(`GetSize`())
+
+#### Example
+* Samples/Main.cpp
+```cpp
+#include "Utils/Crt.h"
+
+#include "CoreTypes.h"
+#include "Debug/Log.h"
+
+import cave.Core.Containers.Hash;
+import cave.Core.Containers.HashTable;
+
+int main()
+{
+	LOGD(eLogChannel::CORE_CONTAINER, "====Lookup Test====");
+	{
+		HashTable hashTable(sizeof(size_t));
+		assert(hashTable.IsEmpty());
+
+		size_t indices[256] = { 0, };
+		int numbers[256] = { 0, };
+
+		size_t index = 0;
+		for (size_t i = 0; i < 131072; ++i)
+		{
+			if (index == 0 || index < 256 && rand() % 5 != 0)
+			{
+
+				numbers[index] = rand();
+				indices[index] = index;
+
+				if (numbers[index] % 3 == 0)
+				{
+					hashTable.Insert(&indices[index], &numbers[index]);
+				}
+				else if (numbers[index] % 3 == 1)
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(pair);
+				}
+				else
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(std::move(pair));
+				}
+				assert(!hashTable.IsEmpty());
+				++index;
+				assert(hashTable.GetSize() == index);
+				assert(hashTable.Find(&indices[index - 1]) == &numbers[index - 1]);
+			}
+			else
+			{
+				--index;
+				hashTable.Erase(&indices[index]);
+				assert(hashTable.Find(&indices[index]) == nullptr);
+				numbers[index] = 0;
+				indices[index] = 0;
+				assert(hashTable.GetSize() == index);
+			}
+		}
+		hashTable.Clear();
+		assert(hashTable.GetSize() == 0);
+		assert(hashTable.IsEmpty());
+
+		LOGD(eLogChannel::CORE_CONTAINER, "\tLookup Success");
+	}
+
+	return 0;
+}
+```
+
+Possible output:
+
+```
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:755 :	====Lookup Test====
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:810 :		Lookup Success
+```
+
 ### `cave::HashTable::operator[]`
 
 ```cpp
-int32_t LastIndexOf(const char* s);
+void* operator[](void* key);
 ```
 
-Finds the last substring equal to the given character sequence.
-
-Finds the last substring equal to the character string pointed to by `s`. The length of the string is determined by the first null character using `strlen(s)`.
+Returns a reference to the value that is mapped to a key equivalent to `key`, performing an insertion if such key does not already exist.
 
 #### Parameters
+
 |Parameters|Description|
 |---|---|
-|`s`|pointer to a character string to search for|
+|`key`|the key of the element to find|
 
 #### Return value
-Position of the first character of the found substring or [`NPOS`](#user-content-NPOS) if no such substring is found. Note that this is an offset from the string of the string, not the end.
 
-If searching for an empty string(`str.GetLength()` is zero), [`NPOS`](#user-content-NPOS) is always returned.
+Pointer to the mapped value of the new element if no element with key `key` existed. Otherwise a pointer to the mapped value of the existing element whose key is equivalent to `key`.
 
-#### Example
-```cpp
-#include <iostream>
+#### Complexity
 
-#include "String/String.h"
-
-void Print(size_t n, cave::String const &s)
-{
-    if (n == -1)
-	{
-        std::cout << "not found\n";
-    }
-	else
-	{
-        std::cout << "found: \"" << &s.GetCString()[n] << "\" at " << n << '\n';
-    }
-}
- 
-int main()
-{
-    cave::size_t n;
-    cave::String const s = "This is a string";
- 
-    // search backwards from end of string
-    n = s.LastIndexOf("is");
-    Print(n, s);
-}
-```
-
-Output:
-```
-found: "is a string" at 5
-```
-
-## Constants
-### `cave::String::NPOS`
-```cpp
-static constexpr size_t NPOS = -1ul;
-```
-
-This is a special value equal to the maximum value representable by the type `size_t`. The exact meaning depends on context, but it is generally used either as end of string indicator by functions that expects a string index or as the error indicator by the functions that return a string index.
-
-#### Note
-Although the definition uses `-1`, `size_t` is an unsigned integer type, and the value of `NPOS` is the largest positive value it can hold, due to [signed-to-unsigned implicit conversion](https://en.cppreference.com/w/cpp/language/implicit_conversion#Integral_conversions). This is a portable way to specify the largest value of any unsigned type.
+Average case: O(1), worst case O(`GetSize`())
 
 #### Example
+* Samples/Main.cpp
 ```cpp
-#include <iostream>
+#include "Utils/Crt.h"
 
-#include "String/String.h"
- 
+#include "CoreTypes.h"
+#include "Debug/Log.h"
+
+import cave.Core.Containers.Hash;
+import cave.Core.Containers.HashTable;
+
 int main()
 {
-    // string search functions return npos if nothing is found
-    cave::String s = "test";
-    if(s.IndexOf("a") == cave::String::NPOS)
+	LOGD(eLogChannel::CORE_CONTAINER, "====Lookup Test====");
 	{
-        std::cout << "no \"a\" in \"test\"\n";
+		HashTable hashTable(sizeof(size_t));
+		assert(hashTable.IsEmpty());
+
+		size_t indices[256] = { 0, };
+		int numbers[256] = { 0, };
+
+		size_t index = 0;
+		for (size_t i = 0; i < 131072; ++i)
+		{
+			if (index == 0 || index < 256 && rand() % 5 != 0)
+			{
+
+				numbers[index] = rand();
+				indices[index] = index;
+
+				if (numbers[index] % 3 == 0)
+				{
+					hashTable.Insert(&indices[index], &numbers[index]);
+				}
+				else if (numbers[index] % 3 == 1)
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(pair);
+				}
+				else
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(std::move(pair));
+				}
+				assert(!hashTable.IsEmpty());
+				++index;
+				assert(hashTable.GetSize() == index);
+				assert(hashTable.Find(&indices[index - 1]) == &numbers[index - 1]);
+			}
+			else
+			{
+				--index;
+				hashTable.Erase(&indices[index]);
+				assert(hashTable.Find(&indices[index]) == nullptr);
+				numbers[index] = 0;
+				indices[index] = 0;
+				assert(hashTable.GetSize() == index);
+			}
+		}
+		hashTable.Clear();
+		assert(hashTable.GetSize() == 0);
+		assert(hashTable.IsEmpty());
+
+		LOGD(eLogChannel::CORE_CONTAINER, "\tLookup Success");
 	}
+
+	return 0;
 }
 ```
 
-Output:
+Possible output:
+
 ```
-no "a" in "test"
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:755 :	====Lookup Test====
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:810 :		Lookup Success
 ```
-
-# Non-member functions
-## Input / Output
-### `operator<<`
-```cpp
-std::ostream& operator<<(std::ostream& os, const cave::String& str);
-```
-
-Behaves as a [FormattedOutputFunction](https://en.cppreference.com/w/cpp/named_req/FormattedOutputFunction). After constructing and checking the sentry object, determines the output format padding as follows:
-1. If `str.GetLength()` is not less than `os.width()`, uses the range `[0, str.GetLength())` as-is
-2. Otherwise, if (`os.flags()` & `ios_base::adjustfield`) == `ios_base::left`, places `os.width() - str.GetLength()` copies of the `os.fill()` character after the character sequence.
-3. Otherwise, places `os.width() - str.size()` copies of the `os.fill()` character before the character sequence.
-
-Then stored each character from the resulting sequence (the contents of `str` plus padding) to the output stream `os` as if by calling `os.rdbuf()->sputn(seq, n)`, where `n=std::max(os.width(), str.GetLength())`
-
-Finally, calls `os.width(0)` to cancel the effects of `std::setw`, if any.
-
-#### Parameters
-|Parameters|Description|
-|---|---|
-|`os`|a character output stream|
-|`is`|a character input stream|
-|`str`|the string to be inserted|
-
-#### Return value
-```cpp
-os
-```
-
-#### Example
-```cpp
-#include <iostream>
-#include <sstream>
-
-#include "String/String.h"
- 
-int main()
-{
-    cave::String greeting = "Hello, whirled!";
-
-    std::cout << greeting << '\n';
-}
-```
-
-Output:
-```
-Hello, whirled!
-```
-
