@@ -12,35 +12,32 @@ Internally, the elements are not sorted in any particular order, but organized i
 |[(constructor)](#user-content-constructor)|constructs the `cave::HashTable`<br>(public member function)|
 |(destructor)|destroys the `cave::HashTable`<br>(public member function)|
 |[`operator=`](#user-content-operator)|assigns values to the container<br>(public member function)|
-|`GetMemoryPool`(#user-content-getmemorypool)|returns the associated allocator<br>(public member function)|
-
-* Element access
-
-|Name|Description|
-|---|---|
-|[`GetCString`](#user-content-getcstring)|returns a non-modifiable standard C character array version of the string<br>(public member function)|
+|[`GetMemoryPool`](#user-content-getmemorypool)|returns the associated allocator<br>(public member function)|
 
 * Capacity
 
 |Name|Description|
 |---|---|
-|[`GetLength`](#user-content-getlength)|returns the number of characters<br>(public member function)|
+|[`IsEmpty`](#user-content-isempty)|checks whether the container is empty <br>(public member function)|
+|[`GetSize`](#user-content-getsize)|returns the number of elements <br>(public member function)|
+|[`GetMaxSize`](#user-content-getmaxsize)|returns the maximum possible number of elements<br>(public member function)|
 
-* Operations
-
-|Name|Description|
-|---|---|
-|[`RemoveAt`](#user-content-removeat)|removes characters<br>(public member function)|
-|[`Append`](#user-content-append)|appends characters to the end<br>(public member function)|
-|[`operator+=`](#user-content-operator)|appends characters to the end<br>(public member function)|
-|[`operator+`](#user-content-operator)|concatenates two strings<br>(public member function)|
-
-* Search
+* Modifier
 
 |Name|Description|
 |---|---|
-|[`IndexOf`](#user-content-indexof)|find characters in the string<br>(public member function)|
-|[`LastIndexOf`](#user-content-lastindexof)|find the last occurrence of a substring<br>(public member function)|
+|[`Clear`](#user-content-clear)|clears the contents <br>(public member function)|
+|[`Insert`](#user-content-insert)|inserts elements or nodes<br>(public member function)|
+|[`Erase`](#user-content-erase)|erases elements<br>(public member function)|
+
+* Lookup
+
+|Name|Description|
+|---|---|
+|[`At`](#user-content-at)|find characters in the string<br>(public member function)|
+|[`operator[]`](#user-content-operator)|find the last occurrence of a substring<br>(public member function)|
+|[`Find`](#user-content-lastindexof)|find the last occurrence of a substring<br>(public member function)|
+|[`Contains`](#user-content-lastindexof)|find the last occurrence of a substring<br>(public member function)|
 
 * Constants
 
@@ -164,45 +161,7 @@ alpha alpha
 beta
 ```
 
-## Element Access
-### `cave::String::GetCString`
-```cpp
-const char* GetCString() const;
-```
-
-Returns a pointer to a null-terminated character array with data equivalend to those stored in the string.
-Writing to the character array access through `GetCString()` is undefined behavior.
-
-#### Parameters
-(none)
-
-#### Return values
-Pointer to the underlying character storage.
-
-#### Complexity
-Constant
-
-#### Notes
-The pointer obtained from `GetCString()` may only be treated as a pointer to a null-terminated character string if the string object does not contain other null characters.
-
-#### Example
-```cpp
-#include <cstring>
-
-#include "String/String.h"
-
-int main()
-{
-	cave::String const s("Hello");
-	assert(s.GetLength() == std::strlen(s.GetCString()));
-	assert('\0' == *(s.GetCString() + s.GetLength()));
-
-	return 0;
-}
-```
-
 ## Iterators
-
 
 ## Capacity
 ### `cave::String::GetLength()`
@@ -238,7 +197,7 @@ int main()
 }
 ```
 
-## Operations
+## Modifiers
 ### `cave::String::RemoveAt`
 ```cpp
 bool RemoveAt(size_t index);
@@ -431,7 +390,7 @@ Compares itself with another `String` objects
 #### Complexity
 Linear in the size of the strings.
 
-## Search
+## Lookup
 ### `cave::String::IndexOf`
 ```cpp
 int32_t IndexOf(const char* s);
@@ -483,7 +442,7 @@ Output:
 found: is is a string
 ```
 
-### `cave::String::LastIndexOf`
+### `cave::HashTable::operator[]`
 ```cpp
 int32_t LastIndexOf(const char* s);
 ```
@@ -616,3 +575,4 @@ Output:
 ```
 Hello, whirled!
 ```
+
