@@ -978,3 +978,204 @@ Possible output:
 Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:755 :	====Lookup Test====
 Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:810 :		Lookup Success
 ```
+
+
+### `cave::HashTable::Find`
+
+```cpp
+void* Find(const void* key);			(1)
+const void* Find(const void* key) const;	(2)
+```
+
+Finds an element with key equivalent to `key`.
+
+#### Parameters
+
+|Parameters|Description|
+|---|---|
+|`key`|key value of the element to search for|
+
+#### Return value
+
+Pointer to an element with key equivalent to `key`. If no such element is found, `nullptr` is returned.
+
+#### Complexity
+
+Average case: O(1), worst case O(`GetSize`())
+
+#### Example
+* Samples/Main.cpp
+```cpp
+#include "Utils/Crt.h"
+
+#include "CoreTypes.h"
+#include "Debug/Log.h"
+
+import cave.Core.Containers.Hash;
+import cave.Core.Containers.HashTable;
+
+int main()
+{
+	LOGD(eLogChannel::CORE_CONTAINER, "====Lookup Test====");
+	{
+		HashTable hashTable(sizeof(size_t));
+		assert(hashTable.IsEmpty());
+
+		size_t indices[256] = { 0, };
+		int numbers[256] = { 0, };
+
+		size_t index = 0;
+		for (size_t i = 0; i < 131072; ++i)
+		{
+			if (index == 0 || index < 256 && rand() % 5 != 0)
+			{
+
+				numbers[index] = rand();
+				indices[index] = index;
+
+				if (numbers[index] % 3 == 0)
+				{
+					hashTable.Insert(&indices[index], &numbers[index]);
+				}
+				else if (numbers[index] % 3 == 1)
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(pair);
+				}
+				else
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(std::move(pair));
+				}
+				assert(!hashTable.IsEmpty());
+				++index;
+				assert(hashTable.GetSize() == index);
+				assert(hashTable.Find(&indices[index - 1]) == &numbers[index - 1]);
+			}
+			else
+			{
+				--index;
+				hashTable.Erase(&indices[index]);
+				assert(hashTable.Find(&indices[index]) == nullptr);
+				numbers[index] = 0;
+				indices[index] = 0;
+				assert(hashTable.GetSize() == index);
+			}
+		}
+		hashTable.Clear();
+		assert(hashTable.GetSize() == 0);
+		assert(hashTable.IsEmpty());
+
+		LOGD(eLogChannel::CORE_CONTAINER, "\tLookup Success");
+	}
+
+	return 0;
+}
+```
+
+Possible output:
+
+```
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:755 :	====Lookup Test====
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:810 :		Lookup Success
+```
+
+
+### `cave::HashTable::Contains`
+
+```cpp
+constexpr bool Contains(const void* key) const;
+```
+
+Checks if there is an element with key equivalent to `key` in the container.
+
+#### Parameters
+
+|Parameters|Description|
+|---|---|
+|`key`|key value of the element to search for|
+
+#### Return value
+
+`true` if there is such an element, otherwise `false`.
+
+#### Complexity
+
+Average case: O(1), worst case O(`GetSize`())
+
+#### Example
+* Samples/Main.cpp
+```cpp
+#include "Utils/Crt.h"
+
+#include "CoreTypes.h"
+#include "Debug/Log.h"
+
+import cave.Core.Containers.Hash;
+import cave.Core.Containers.HashTable;
+
+int main()
+{
+	LOGD(eLogChannel::CORE_CONTAINER, "====Lookup Test====");
+	{
+		HashTable hashTable(sizeof(size_t));
+		assert(hashTable.IsEmpty());
+
+		size_t indices[256] = { 0, };
+		int numbers[256] = { 0, };
+
+		size_t index = 0;
+		for (size_t i = 0; i < 131072; ++i)
+		{
+			if (index == 0 || index < 256 && rand() % 5 != 0)
+			{
+
+				numbers[index] = rand();
+				indices[index] = index;
+
+				if (numbers[index] % 3 == 0)
+				{
+					hashTable.Insert(&indices[index], &numbers[index]);
+				}
+				else if (numbers[index] % 3 == 1)
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(pair);
+				}
+				else
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(std::move(pair));
+				}
+				assert(!hashTable.IsEmpty());
+				++index;
+				assert(hashTable.GetSize() == index);
+				assert(hashTable.Find(&indices[index - 1]) == &numbers[index - 1]);
+			}
+			else
+			{
+				--index;
+				hashTable.Erase(&indices[index]);
+				assert(hashTable.Find(&indices[index]) == nullptr);
+				numbers[index] = 0;
+				indices[index] = 0;
+				assert(hashTable.GetSize() == index);
+			}
+		}
+		hashTable.Clear();
+		assert(hashTable.GetSize() == 0);
+		assert(hashTable.IsEmpty());
+
+		LOGD(eLogChannel::CORE_CONTAINER, "\tLookup Success");
+	}
+
+	return 0;
+}
+```
+
+Possible output:
+
+```
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:755 :	====Lookup Test====
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Lookup/line:810 :		Lookup Success
+```
