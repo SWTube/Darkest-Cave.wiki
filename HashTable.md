@@ -12,15 +12,15 @@ Internally, the elements are not sorted in any particular order, but organized i
 |[(constructor)](#user-content-constructor)|constructs the `cave::HashTable`<br>(public member function)|
 |(destructor)|destroys the `cave::HashTable`<br>(public member function)|
 |[`operator=`](#user-content-cavehashtableoperator)|assigns values to the container<br>(public member function)|
-|[`GetMemoryPool`](#user-content-getmemorypool)|returns the associated allocator<br>(public member function)|
+|[`GetMemoryPool`](#user-content-cavehashtablegetmemorypool)|returns the associated allocator<br>(public member function)|
 
 * Capacity
 
 |Name|Description|
 |---|---|
-|[`IsEmpty`](#user-content-isempty)|checks whether the container is empty <br>(public member function)|
-|[`GetSize`](#user-content-getsize)|returns the number of elements <br>(public member function)|
-|[`GetMaxSize`](#user-content-getmaxsize)|returns the maximum possible number of elements<br>(public member function)|
+|[`IsEmpty`](#user-content-cavehashtableisempty)|checks whether the container is empty <br>(public member function)|
+|[`GetSize`](#user-content-cavehashtablegetsize)|returns the number of elements <br>(public member function)|
+|[`GetMaxSize`](#user-content-cavehashtablegetmaxsize)|returns the maximum possible number of elements<br>(public member function)|
 
 * Modifier
 
