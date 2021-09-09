@@ -4,3 +4,5 @@
 
 # Core
 * [Log](https://github.com/SWTube/Darkest-Cave/wiki/Log)
+* [MemoryPool](https://github.com/SWTube/Darkest-Cave/wiki/MemoryPool)
+* [String](https://github.com/SWTube/Darkest-Cave/wiki/String)
