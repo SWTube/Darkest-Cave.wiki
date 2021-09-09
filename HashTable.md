@@ -11,7 +11,7 @@ Internally, the elements are not sorted in any particular order, but organized i
 |---|---|
 |[(constructor)](#user-content-constructor)|constructs the `cave::HashTable`<br>(public member function)|
 |(destructor)|destroys the `cave::HashTable`<br>(public member function)|
-|[`operator=`](#user-content-operator)|assigns values to the container<br>(public member function)|
+|[`operator=`](#user-content-cavehashtableoperator)|assigns values to the container<br>(public member function)|
 |[`GetMemoryPool`](#user-content-getmemorypool)|returns the associated allocator<br>(public member function)|
 
 * Capacity
@@ -279,43 +279,198 @@ Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Con
 Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:645 :		Assignment Operator #12 Success
 ```
 
-## Iterators
+### `cave::HashTable::GetMemoryPool`
 
-## Capacity
-### `cave::String::GetLength()`
 ```cpp
-size_t GetLength() const;
+constexpr MemoryPool& GetMemoryPool();
+constexpr const MemoryPool& GetMemoryPool() const;
 ```
 
-* Returns the number of characters in the string
+Returns the allocator associated with the container. 
 
 #### Parameters
+
 (none)
 
 #### Return value
-The number of characters in the string
+
+The associated allocator. 
 
 #### Complexity
+
 Constant
 
-#### Notes
-The elements are bytes (objets of type `char`), which are not the same as characters if a multibye encoding such as UTF-8 is used.
+## Iterators
+
+## Capacity
+
+### `cave::HashTable::IsEmpty`
+```cpp
+[[nodiscard]] constexpr bool IsEmpty() const;
+```
+
+* Checks if the container has no elements.
+
+#### Parameters
+
+(none)
+
+#### Return value
+
+`true` if the container is empty, `false` otherwise
+
+#### Complexity
+
+Constant.
 
 #### Example
 * Samples/Main.cpp
 ```cpp
+#include "CoreTypes.h"
 #include "Debug/Log.h"
+
+import cave.Core.Containers.Hash;
+import cave.Core.Containers.HashTable;
 
 int main()
 {
-    cave::String string("Hello, World!");
-	assert(string.GetLength() == 13);
+	LOGD(eLogChannel::CORE_CONTAINER, "====Capacity Test====");
+	{
+		HashTable hashTable(sizeof(size_t));
+		assert(hashTable.IsEmpty());
+
+		size_t indices[256] = { 0, };
+		int numbers[256] = { 0, };
+
+		size_t index = 0;
+		for (size_t i = 0; i < 131072; ++i)
+		{
+			if (index == 0 || index < 256 && rand() % 5 != 0)
+			{
+				numbers[index] = rand();
+				indices[index] = index;
+				hashTable.Insert(&indices[index], &numbers[index]);
+				assert(!hashTable.IsEmpty());
+				++index;
+			}
+			else
+			{
+				--index;
+				hashTable.Erase(&indices[index]);
+				numbers[index] = 0;
+				indices[index] = 0;
+			}
+		}
+
+		LOGD(eLogChannel::CORE_CONTAINER, "\tCapacity Success");
+	}
 
     return 0;
 }
 ```
 
+Possible output:
+
+```
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Capacity/line:659 :	====Capacity Test====
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Capacity/line:692 :		Capacity Success
+```
+
+### `cave::HashTable::GetSize`
+
+```cpp
+constexpr size_t GetSize() const;
+```
+
+Returns the number of elements in the container
+
+#### Parameters
+
+(none)
+
+#### Return value
+
+The number of elements in the container. 
+
+#### Complexity
+
+Constant.
+
+#### Example
+* Samples/Main.cpp
+```cpp
+#include "CoreTypes.h"
+#include "Debug/Log.h"
+
+import cave.Core.Containers.Hash;
+import cave.Core.Containers.HashTable;
+
+int main()
+{
+	LOGD(eLogChannel::CORE_CONTAINER, "====Capacity Test====");
+	{
+		HashTable hashTable(sizeof(size_t));
+
+		size_t indices[256] = { 0, };
+		int numbers[256] = { 0, };
+
+		size_t index = 0;
+		for (size_t i = 0; i < 131072; ++i)
+		{
+			if (index == 0 || index < 256 && rand() % 5 != 0)
+			{
+				numbers[index] = rand();
+				indices[index] = index;
+				hashTable.Insert(&indices[index], &numbers[index]);
+				++index;
+				assert(hashTable.GetSize() == index);
+			}
+			else
+			{
+				--index;
+				hashTable.Erase(&indices[index]);
+				numbers[index] = 0;
+				indices[index] = 0;
+				assert(hashTable.GetSize() == index);
+			}
+		}
+
+		LOGD(eLogChannel::CORE_CONTAINER, "\tCapacity Success");
+	}
+
+    return 0;
+}
+```
+
+Possible output:
+
+```
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Capacity/line:659 :	====Capacity Test====
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Capacity/line:692 :		Capacity Success
+```
+
+### `cave::HashTable::GetMaxSize`
+
+```cpp
+constexpr size_t GetMaxSize() const;
+```
+
+Returns the maximum number of elements the container is able to hold due to system or library implementation limitations.
+
+#### Parameters
+
+(none)
+
+#### Return value
+
+Maximum number of elements.
+
+#### Complexity
+
+Constant.
+
 ## Modifiers
+
 ### `cave::String::RemoveAt`
 ```cpp
 bool RemoveAt(size_t index);
