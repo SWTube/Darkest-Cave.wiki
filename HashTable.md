@@ -34,29 +34,33 @@ Internally, the elements are not sorted in any particular order, but organized i
 
 |Name|Description|
 |---|---|
-|[`At`](#user-content-at)|find characters in the string<br>(public member function)|
-|[`operator[]`](#user-content-operator)|find the last occurrence of a substring<br>(public member function)|
-|[`Find`](#user-content-lastindexof)|find the last occurrence of a substring<br>(public member function)|
-|[`Contains`](#user-content-lastindexof)|find the last occurrence of a substring<br>(public member function)|
+|[`At`](#user-content-at)|access specified element with bounds checking <br>(public member function)|
+|[`operator[]`](#user-content-cavehashtableoperator)|access or insert specified element<br>(public member function)|
+|[`Find`](#user-content-cavehashtablefind)|finds element with specific key<br>(public member function)|
+|[`Contains`](#user-content-cavehashtablecontains)|checks if the container contains element with specific key<br>(public member function)|
 
-* Constants
+* Bucket interface
 
-|Name|Description|
-|---|---|
-|[`NPOS`](#user-content-NPOS)[static]|special value. The exact meaning depends on the context<br>(public static member constant)|
+* Hash policy
+
+* Observers
 
 * Non-member functions
-	* Input / output
-
-|Name|Description|
-|---|---|
-|[`operator<<`](#user-content-operator)|performs stream output on strings<br>(function)|
 
 ### Constructor
 ```cpp
-String();						// (1)
-String(const char* s);			// (2)
-String(const String& other);	// (3)
+HashTable(size_t elementSize);
+explicit HashTable(size_t elementSize, MemoryPool& pool);
+explicit HashTable(size_t elementSize, Hash& hash);
+explicit HashTable(size_t elementSize, Hash& hash, MemoryPool& pool);
+explicit HashTable(size_t elementSize, size_t bucketCount);					(1)
+explicit HashTable(size_t elementSize, size_t bucketCount, Hash& hash);				(1)
+explicit HashTable(size_t elementSize, size_t bucketCount, MemoryPool& pool);			(1)
+explicit HashTable(size_t elementSize, size_t bucketCount, Hash& hash, MemoryPool& pool);	(1)
+explicit HashTable(const HashTable& other);
+explicit HashTable(const HashTable& other, MemoryPool& pool);
+explicit HashTable(HashTable&& other);
+explicit HashTable(HashTable&& other, MemoryPool& pool);
 ```
 
 Constructs new string from a variety of data sources
