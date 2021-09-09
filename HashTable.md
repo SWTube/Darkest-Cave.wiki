@@ -49,69 +49,113 @@ Internally, the elements are not sorted in any particular order, but organized i
 
 ### Constructor
 ```cpp
-HashTable(size_t elementSize);
-explicit HashTable(size_t elementSize, MemoryPool& pool);
-explicit HashTable(size_t elementSize, Hash& hash);
-explicit HashTable(size_t elementSize, Hash& hash, MemoryPool& pool);
+HashTable(size_t elementSize);									(1)
+explicit HashTable(size_t elementSize, MemoryPool& pool);					(1)
+explicit HashTable(size_t elementSize, Hash& hash);						(1)
+explicit HashTable(size_t elementSize, Hash& hash, MemoryPool& pool);				(1)
 explicit HashTable(size_t elementSize, size_t bucketCount);					(1)
 explicit HashTable(size_t elementSize, size_t bucketCount, Hash& hash);				(1)
 explicit HashTable(size_t elementSize, size_t bucketCount, MemoryPool& pool);			(1)
 explicit HashTable(size_t elementSize, size_t bucketCount, Hash& hash, MemoryPool& pool);	(1)
-explicit HashTable(const HashTable& other);
-explicit HashTable(const HashTable& other, MemoryPool& pool);
-explicit HashTable(HashTable&& other);
-explicit HashTable(HashTable&& other, MemoryPool& pool);
+explicit HashTable(const HashTable& other);							(2)
+explicit HashTable(const HashTable& other, MemoryPool& pool);					(2)
+explicit HashTable(HashTable&& other);								(3)
+explicit HashTable(HashTable&& other, MemoryPool& pool);					(3)
 ```
 
-Constructs new string from a variety of data sources
-1. Default constructor. Constructs empty string (zero size and capacity). If no allocator is supplied, allocator is obtained from the Core Memory Pool.
-2. Constructs the string with the contents initialized with a copy of the null-terminated character string pointer to by `s`. The length of the string is determined by the first null character.
-3. Copy constructor. Constructs the string with a copy of the contents of other.
+Constructs new container from a variety of data sources. Optionally uses user supplied `elementSize` as a size of element to store in bytes, `bucketCount` as a minimal number of buckets to create, `hash` as the hash function and `pool` as the allocator.
+
+1. Constructs empty container.
+2. Copy constructor. Constructs the container with the copy of the contents of other, copies the size of the element in bytes, the number of buckets, the number of elements, and the hash function as well. If `pool` is not provided, allocator is obtained by copy-construction from the allocator belonging to the other.
+3. Move constructor. Constructs the container with the contents of other using move semantics. If `pool` is not provided, allocator is obtained by move-construction from the allocator belonging to other.
 
 #### Paramters
 |Parameters|Description|
 |---|---|
-|`s`|pointer to an array of characters to use as source to initialize the string with|
-|`other`|another string to use as source to initialize the string with|
+|`pool`|allocator to use for all memory allocations of this container|
+|`elementSize`|size of the element in bytes|
+|`bucketCount`|minimal number of buckets to use on initialization. If it is not specified, implementation-defined default value is used|
+|`hash`|hash function to use|
+|`other`|another container to be used as source to initialize the elements of the container with|
 
 #### Complexity
 1. Constant
-2. Linear in length of `s`
-3. Linear in size of `other`
+2. Linear in size of `other`
+3. Constant
 
 #### Example
 ```cpp
-#include "String/String.h"
+#include "CoreTypes.h"
+#include "Debug/Log.h"
+
+import cave.Core.Containers.Hash;
+import cave.Core.Containers.HashTable;
 
 int main()
 {
+	LOGD(eLogChannel::CORE_CONTAINER, "====Constructor Test====");
 	{
-		cave::String string;
-		assert(string.GetLength() == 0ul);
-	}
+		HashTable hashTable1(sizeof(int32_t));
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #1 Success");
 
-	{
-		cave::String string("C-style\0string");
-		std::cout << string << '\n';	// "C-style"
-	}
+		MemoryPool temp(1024);
+		HashTable hashTable2(sizeof(int32_t), temp);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #2 Success");
 
-	{
-		cave::String const other("Hello");
-		cave::String string(other);
-		std::cout << string << '\n';	// "Hello"
-	}
+		Hash tHash(eHashId::NORMAL_REPRESENTATION);
+		HashTable hashTable3(sizeof(int32_t), tHash);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #3 Success");
 
+		HashTable hashTable4(sizeof(int32_t), tHash, temp);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #4 Success");
+
+		HashTable hashTable5(sizeof(int32_t), gPrimeNumberArray[20]);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #5 Success");
+
+		HashTable hashTable6(sizeof(int32_t), gPrimeNumberArray[30], tHash);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #6 Success");
+
+		HashTable hashTable7(sizeof(int32_t), gPrimeNumberArray[30], temp);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #7 Success");
+
+		HashTable hashTable8(sizeof(int32_t), gPrimeNumberArray[40], tHash, temp);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #8 Success");
+
+		HashTable hashTable9(hashTable1);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #9 Success");
+
+		HashTable hashTable10(hashTable1, temp);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #10 Success");
+
+		HashTable hashTable11(std::move(hashTable9));
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #11 Success");
+
+		HashTable hashTable12(std::move(hashTable11), temp);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tConstructor #12 Success");
+	}
 	return 0;
 }
 ```
 
 Output:
 ```
-C-style
-Hello
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:536 :	====Constructor Test====
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:539 :		Constructor #1 Success
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:543 :		Constructor #2 Success
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:547 :		Constructor #3 Success
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:550 :		Constructor #4 Success
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:553 :		Constructor #5 Success
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:556 :		Constructor #6 Success
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:559 :		Constructor #7 Success
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:562 :		Constructor #8 Success
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:565 :		Constructor #9 Success
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:568 :		Constructor #10 Success
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:571 :		Constructor #11 Success
+Core/Containers/...\Core\Public\Containers\HashTable.ixx/Constructor/line:574 :		Constructor #12 Success
+...
 ```
 
-### `cave::String::operator=`
+### `cave::HashTable::operator=`
 ```cpp
 String& operator=(const String& str);	// (1)
 String& operator=(const char* s);		// (2)
@@ -139,21 +183,81 @@ Replaces the contents of the string
 
 #### Example
 ```cpp
-#include "String/String.h"
+#include "CoreTypes.h"
+#include "Debug/Log.h"
+
+import cave.Core.Containers.Hash;
+import cave.Core.Containers.HashTable;
 
 int main()
 {
-	cave::String str1;
-	cave::String str2("alpha");
+	LOGD(eLogChannel::CORE_CONTAINER, "====Assignment Operator Test====");
+	{
+		HashTable copiedHashTable(sizeof(int32_t));
+		HashTable movedHashTable(sizeof(int32_t));
+		HashTable hashTable1(sizeof(int32_t));
 
-	// (1) operator=(const cave::String&);
-	str1 = str2;
-	std::cout << str1 << ' '	// "alpha"
-			  << str2 << '\n';	// "alpha"
+		copiedHashTable = hashTable1;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #1 Success");
 
-	// (2) operator=(const char*);
-	str1 = "beta";
-	std::cout << str1 << '\n';	// "beta"
+		MemoryPool temp(1024);
+		HashTable hashTable2(sizeof(int32_t), temp);
+		copiedHashTable = hashTable2;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #2 Success");
+
+		Hash tHash(eHashId::NORMAL_REPRESENTATION);
+		HashTable hashTable3(sizeof(int32_t), tHash);
+		copiedHashTable = hashTable3;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #3 Success");
+
+		HashTable hashTable4(sizeof(int32_t), tHash, temp);
+		copiedHashTable = hashTable4;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #4 Success");
+
+		HashTable hashTable5(sizeof(int32_t), gPrimeNumberArray[20]);
+		copiedHashTable = hashTable5;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #5 Success");
+
+		HashTable hashTable6(sizeof(int32_t), gPrimeNumberArray[30], tHash);
+		copiedHashTable = hashTable6;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #6 Success");
+
+		HashTable hashTable7(sizeof(int32_t), gPrimeNumberArray[30], temp);
+		copiedHashTable = hashTable7;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #7 Success");
+
+		HashTable hashTable8(sizeof(int32_t), gPrimeNumberArray[40], tHash, temp);
+		copiedHashTable = hashTable8;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #8 Success");
+
+		HashTable hashTable9(hashTable1);
+		copiedHashTable = hashTable9;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #9 Success");
+
+		HashTable hashTable10(hashTable1, temp);
+		copiedHashTable = hashTable10;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #10 Success");
+
+		HashTable hashTable11(std::move(hashTable9));
+		copiedHashTable = hashTable11;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #11 Success");
+
+		HashTable hashTable12(std::move(hashTable11), temp);
+		copiedHashTable = hashTable12;
+		movedHashTable = std::move(copiedHashTable);
+		LOGD(eLogChannel::CORE_CONTAINER, "\tAssignment Operator #12 Success");
+	}
 
 	return 0;
 }
@@ -161,8 +265,19 @@ int main()
 
 Possible output:
 ```
-alpha alpha
-beta
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:580 :	====Assignment Operator Test====
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:588 :		Assignment Operator #1 Success
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:594 :		Assignment Operator #2 Success
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:600 :		Assignment Operator #3 Success
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:605 :		Assignment Operator #4 Success
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:610 :		Assignment Operator #5 Success
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:615 :		Assignment Operator #6 Success
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:620 :		Assignment Operator #7 Success
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:625 :		Assignment Operator #8 Success
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:630 :		Assignment Operator #9 Success
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:635 :		Assignment Operator #10 Success
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:640 :		Assignment Operator #11 Success
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/AssignmentOperator/line:645 :		Assignment Operator #12 Success
 ```
 
 ## Iterators
