@@ -3,6 +3,7 @@
 * [GitHub Guideline](https://github.com/SWTube/Darkest-Cave/wiki/GitHub-Guideline)
 
 # Core
+* [HashTable](https://github.com/SWTube/Darkest-Cave/wiki/HashTable)
 * [Log](https://github.com/SWTube/Darkest-Cave/wiki/Log)
 * [MemoryPool](https://github.com/SWTube/Darkest-Cave/wiki/MemoryPool)
 * [String](https://github.com/SWTube/Darkest-Cave/wiki/String)
