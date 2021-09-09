@@ -26,15 +26,15 @@ Internally, the elements are not sorted in any particular order, but organized i
 
 |Name|Description|
 |---|---|
-|[`Clear`](#user-content-clear)|clears the contents <br>(public member function)|
-|[`Insert`](#user-content-insert)|inserts elements or nodes<br>(public member function)|
-|[`Erase`](#user-content-erase)|erases elements<br>(public member function)|
+|[`Clear`](#user-content-cavehashtableclear)|clears the contents <br>(public member function)|
+|[`Insert`](#user-content-cavehashtableinsert)|inserts elements or nodes<br>(public member function)|
+|[`Erase`](#user-content-cavehashtableerase)|erases elements<br>(public member function)|
 
 * Lookup
 
 |Name|Description|
 |---|---|
-|[`At`](#user-content-at)|access specified element with bounds checking <br>(public member function)|
+|[`At`](#user-content-cavehashtableat)|access specified element with bounds checking <br>(public member function)|
 |[`operator[]`](#user-content-cavehashtableoperator-1)|access or insert specified element<br>(public member function)|
 |[`Find`](#user-content-cavehashtablefind)|finds element with specific key<br>(public member function)|
 |[`Contains`](#user-content-cavehashtablecontains)|checks if the container contains element with specific key<br>(public member function)|
