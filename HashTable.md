@@ -326,6 +326,8 @@ Constant.
 #### Example
 * Samples/Main.cpp
 ```cpp
+#include "Utils/Crt.h"
+
 #include "CoreTypes.h"
 #include "Debug/Log.h"
 
@@ -399,6 +401,8 @@ Constant.
 #### Example
 * Samples/Main.cpp
 ```cpp
+#include "Utils/Crt.h"
+
 #include "CoreTypes.h"
 #include "Debug/Log.h"
 
@@ -471,251 +475,313 @@ Constant.
 
 ## Modifiers
 
-### `cave::String::RemoveAt`
+### `cave::HashTable::Clear`
+
 ```cpp
-bool RemoveAt(size_t index);
+void Clear();
 ```
 
-Removes specified characters from the string.
-Removes the character at `index`
+Erases all elements from the container. After this call, `GetSize()` returns zero.
+
+Invalidates all void pointers referring to contained elements.
 
 #### Parameters
-|Parameters|Description|
-|---|---|
-|`index`|index to the character to remove|
+
+(none)
 
 #### Return value
-`true` if removal was successful, `false` if otherwise.
+
+(none)
+
+#### Complexity
+
+Linear in the size of the container, i.e., the number of elements.
 
 #### Example
+* Samples/Main.cpp
 ```cpp
-#include "String/String.h"
+#include "Utils/Crt.h"
+
+#include "CoreTypes.h"
+#include "Debug/Log.h"
+
+import cave.Core.Containers.Hash;
+import cave.Core.Containers.HashTable;
 
 int main()
 {
-	cave::String s = "This is an example";
-	std::cout << s << '\n';
+	LOGD(eLogChannel::CORE_CONTAINER, "====Modifiers Test====");
+	{
+		HashTable hashTable(sizeof(size_t));
+		assert(hashTable.IsEmpty());
 
-	s.RemoveAt(0);	// Remove 'T'
-	std::cout << s << '\n';
+		size_t indices[256] = { 0, };
+		int numbers[256] = { 0, };
+
+		size_t index = 0;
+		for (size_t i = 0; i < 131072; ++i)
+		{
+			if (index == 0 || index < 256 && rand() % 5 != 0)
+			{
+
+				numbers[index] = rand();
+				indices[index] = index;
+
+				if (numbers[index] % 3 == 0)
+				{
+					hashTable.Insert(&indices[index], &numbers[index]);
+				}
+				else if (numbers[index] % 3 == 1)
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(pair);
+				}
+				else
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(std::move(pair));
+				}
+				assert(!hashTable.IsEmpty());
+				++index;
+				assert(hashTable.GetSize() == index);
+			}
+			else
+			{
+				--index;
+				hashTable.Erase(&indices[index]);
+				numbers[index] = 0;
+				indices[index] = 0;
+				assert(hashTable.GetSize() == index);
+			}
+		}
+		hashTable.Clear();
+		assert(hashTable.GetSize() == 0);
+		assert(hashTable.IsEmpty());
+
+		LOGD(eLogChannel::CORE_CONTAINER, "\tModifiers Success");
+	}
 
 	return 0;
 }
 ```
 
-Output:
+Possible output:
+
 ```
-This is an example
-his is an example
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Modifiers/line:698 :	====Modifiers Test====
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Modifiers/line:749 :		Modifiers Success
 ```
 
-### `cave::String::Append`
+### `cave::HashTable::Insert`
+
 ```cpp
-void Append(const char* s);
+bool Insert(void* key, void* value);	(1)
+bool Insert(const Pair& pair);		(2)
+bool Insert(Pair&& pair);		(3)
 ```
 
-Appends additional characters to the string.
-Appends the null-terminated character string pointed to by `s`. The length of the string is determined by the first null character using `strlen(s)`.
+Inserts element(s) into the container, if the container doesn't already contain an element with an equivalent key. 
+
+1. Inserts key and value.
+2. Inserts key and value.
+3. Inserts key and value.
 
 #### Parameters
+
 |Parameters|Description|
 |---|---|
-|`s`|pointer to the character string to append|
+|`key`|element key to use for insertion|
+|`value`|element value to insert|
+|`pair`|pair with key and value to insert|
 
 #### Return value
-```cpp
-*this
-```
+
+`true` if insertion succeeds, `false` when insertion fails.
 
 #### Complexity
-Linear in size of `s`
+
+Average case: O(1), worst case O(`GetSize`())
 
 #### Example
+* Samples/Main.cpp
 ```cpp
-#include "String/String.h
+#include "Utils/Crt.h"
+
+#include "CoreTypes.h"
+#include "Debug/Log.h"
+
+import cave.Core.Containers.Hash;
+import cave.Core.Containers.HashTable;
 
 int main()
 {
-	cave::String str = "string";
-	const char* cPtr = "C-string";
-	const char cArr[] = "Two and one";
+	LOGD(eLogChannel::CORE_CONTAINER, "====Modifiers Test====");
+	{
+		HashTable hashTable(sizeof(size_t));
+		assert(hashTable.IsEmpty());
 
-	cave::String output;
+		size_t indices[256] = { 0, };
+		int numbers[256] = { 0, };
 
-	// Append a whole C-string
-	output.append(cPtr);
-	std::cout << output << '\n';
+		size_t index = 0;
+		for (size_t i = 0; i < 131072; ++i)
+		{
+			if (index == 0 || index < 256 && rand() % 5 != 0)
+			{
+
+				numbers[index] = rand();
+				indices[index] = index;
+
+				if (numbers[index] % 3 == 0)
+				{
+					hashTable.Insert(&indices[index], &numbers[index]);
+				}
+				else if (numbers[index] % 3 == 1)
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(pair);
+				}
+				else
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(std::move(pair));
+				}
+				assert(!hashTable.IsEmpty());
+				++index;
+				assert(hashTable.GetSize() == index);
+			}
+			else
+			{
+				--index;
+				hashTable.Erase(&indices[index]);
+				numbers[index] = 0;
+				indices[index] = 0;
+				assert(hashTable.GetSize() == index);
+			}
+		}
+		hashTable.Clear();
+		assert(hashTable.GetSize() == 0);
+		assert(hashTable.IsEmpty());
+
+		LOGD(eLogChannel::CORE_CONTAINER, "\tModifiers Success");
+	}
 
 	return 0;
 }
 ```
 
-Output:
+Possible output:
+
 ```
-C-string
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Modifiers/line:698 :	====Modifiers Test====
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Modifiers/line:749 :		Modifiers Success
 ```
 
-### `cave::String::operator+=`
+### `cave::HashTable::Erase`
+
 ```cpp
-String& operator+=(const String& str);	// (1)
-String& operator+=(const char* s);		// (2)
+bool Erase(const void* key);
 ```
 
-Appends additional characters to the string.
-1. Appends string `str`
-2. Appends the null-terminated character string pointed to by `s`
+Removes element (if one exists) with the key equivalent to key from the container.
+
+References to the erased elements are invalidated. Other references are not invalidated.
+
+The order of the elements that are not erased is preserved. (This makes it possible to erase individual elements while iterating through the container.)
 
 #### Parameters
+
 |Parameters|Description|
 |---|---|
-|`str`|string to append|
-|`s`|pointer a null-terminated character string to append|
+|`key`|key value of the elements to remove|
 
 #### Return value
-```cpp
-*this
-```
+
+`true` if removal succeeds, `false` when removal fails.
 
 #### Complexity
-1. Linear in size of `str`
-2. Linear in size of `s`
+
+Average case: O(1), worst case O(`GetSize`())
 
 #### Example
+* Samples/Main.cpp
 ```cpp
-#include "String/String.h"
+#include "Utils/Crt.h"
+
+#include "CoreTypes.h"
+#include "Debug/Log.h"
+
+import cave.Core.Containers.Hash;
+import cave.Core.Containers.HashTable;
 
 int main()
 {
-	cave::String str;
-	std::cout << str << '\n';	// empty string
+	LOGD(eLogChannel::CORE_CONTAINER, "====Modifiers Test====");
+	{
+		HashTable hashTable(sizeof(size_t));
+		assert(hashTable.IsEmpty());
 
-	str += "This";
-   std::cout << str << '\n';
- 
-   str += cave::String(" is a");
-   std::cout << str << '\n';
- 
-   str += {' ','s','t','r','i','n','g','.'};
-   std::cout << str << '\n';
+		size_t indices[256] = { 0, };
+		int numbers[256] = { 0, };
+
+		size_t index = 0;
+		for (size_t i = 0; i < 131072; ++i)
+		{
+			if (index == 0 || index < 256 && rand() % 5 != 0)
+			{
+
+				numbers[index] = rand();
+				indices[index] = index;
+
+				if (numbers[index] % 3 == 0)
+				{
+					hashTable.Insert(&indices[index], &numbers[index]);
+				}
+				else if (numbers[index] % 3 == 1)
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(pair);
+				}
+				else
+				{
+					Pair pair(&indices[index], &numbers[index]);
+					hashTable.Insert(std::move(pair));
+				}
+				assert(!hashTable.IsEmpty());
+				++index;
+				assert(hashTable.GetSize() == index);
+			}
+			else
+			{
+				--index;
+				hashTable.Erase(&indices[index]);
+				numbers[index] = 0;
+				indices[index] = 0;
+				assert(hashTable.GetSize() == index);
+			}
+		}
+		hashTable.Clear();
+		assert(hashTable.GetSize() == 0);
+		assert(hashTable.IsEmpty());
+
+		LOGD(eLogChannel::CORE_CONTAINER, "\tModifiers Success");
+	}
+
+	return 0;
 }
 ```
 
-Output:
+Possible output:
+
 ```
-
-This
-This is a
-This is a string.
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Modifiers/line:698 :	====Modifiers Test====
+Core/Containers/D:\SWTube\SpecialProject\Darkest-Cave\CaveEngine\Core\Public\Containers\HashTable.ixx/Modifiers/line:749 :		Modifiers Success
 ```
-
-### `cave::String::operator+`
-```cpp
-String operator+(const String& rhs) const;
-```
-
-Returns a string containing characters from itself followed by the characters from `rhs`.
-
-#### Parameters
-|Parameters|Description|
-|---|---|
-|`rhs`|string|
-
-#### Return value
-A string containing the characters from itself followed by the characters from `rhs`.
-
-#### Example
-```cpp
-#include <iostream>
-
-#include "String/String.h"
- 
-int main()
-{
-    cave::String s1 = "Hello";
-    cave::String s2 = "world";
-    std::cout << s1 + ' ' + s2 + "!\n";
-}
-```
-
-Output:
-```
-Hello world!
-```
-
-### `cave::String::operator==`
-```cpp
-bool operator==(const String& rhs) const;
-```
-
-Compares the contents the string with another string.
-* Two strings are equal if both the size of itself and `rhs` are equal and each character of itself has equivalent character in `rhs` at the same position.
-
-Compares itself with another `String` objects
-
-#### Parameters
-|Parameters|Description|
-|---|---|
-|`rhs`|string whose contents to compare|
-
-#### Return value
-`true` if the corresponding comparison holds, `false` otherwise.
-
-#### Complexity
-Linear in the size of the strings.
 
 ## Lookup
-### `cave::String::IndexOf`
-```cpp
-int32_t IndexOf(const char* s);
-```
-
-Finds the first substring equal to the given character sequence.
-
-Finds the first substring equal to the character string pointed to by `s`. The length of the string is determined by the first null character using `strlen(s)`
-
-#### Parameters
-|Parameters|Description|
-|---|---|
-|`s`|pointer to a character string to search for|
-
-#### Return value
-Position of the first character of the found substring or [`NPOS`](#user-content-NPOS) if no such substring is found.
-
-#### Example
-```cpp
-#include <iostream>
-
-#include "String/String.h"
-
-void Print(size_t n, cave::String const &s)
-{
-    if (n == -1)
-	{
-        std::cout << "not found\n";
-    }
-	else
-	{
-        std::cout << "found" << &s.GetCString()[n] << '\n';
-    }
-}
- 
-int main()
-{
-    size_t n;
-    cave::String const s = "This is a string";
- 
-    // search from beginning of string
-    n = s.IndexOf("is");
-    Print(n, s);
-}
-```
-
-Output:
-```
-found: is is a string
-```
 
 ### `cave::HashTable::operator[]`
+
 ```cpp
 int32_t LastIndexOf(const char* s);
 ```
