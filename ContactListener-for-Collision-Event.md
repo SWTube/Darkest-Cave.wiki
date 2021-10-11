@@ -5,7 +5,7 @@
 
 
 # 개요
-ContactListener는 PhysicsObject 간의 충돌 시에 호출되는 메소드*를 포함하는 클래스이다.
+ContactListener는 PhysicsBody 간의 충돌 시에 호출되는 메소드*를 포함하는 클래스이다.
 
 각 메소드는 조건에 따라 충돌 발생 시 자동으로 호출된다.
 
@@ -34,13 +34,13 @@ public:
 ```
 
 # 기본 메소드
-* BeginContact: PhysicsObject들의 Fixture가 겹치는 순간에 호출되는 메소드
+* BeginContact: PhysicsBody들의 Fixture가 겹치는 순간에 호출되는 메소드
     ```cpp
     void BeginContact(b2Contact* contact)
     { /* handle begin event */ }
     ```
 
-* EndContact: PhysicsObject들의 Fixture가 겹치는 것을 멈추는 순간에 호출되는 메소드
+* EndContact: PhysicsBody들의 Fixture가 겹치는 것을 멈추는 순간에 호출되는 메소드
     ```cpp
     void EndContact(b2Contact* contact)
     { /* handle end event */ }
@@ -56,4 +56,33 @@ public:
     ```cpp
     void PostSolve(b2Contact* contact, const b2ContactImpulse* impulse)
     { /* handle post-solve event */ }
+    ```
+
+# 메소드 수정 예시
+* 올라갈 때만 통과 가능한 일방적 플랫폼 구현 시
+    ```cpp
+    void PreSolve(b2Contact* contact, const b2Manifold* oldManifold) override
+    {
+        ContactListener::PreSolve(contact, oldManifold);
+
+        b2Fixture* fixtureA = contact->GetFixtureA();
+        b2Fixture* fixtureB = contact->GetFixtureB();
+
+        if (fixtureA != m_platform && fixtureA != m_character)
+        {
+            return;
+        }
+
+        if (fixtureB != m_platform && fixtureB != m_character)
+        {
+            return;
+        }
+
+        b2Vec2 position = m_character->GetBody()->GetPosition();
+
+        if (position.y < m_top + m_radius - 3.0f * b2_linearSlop)
+        {
+            contact->SetEnabled(false);
+        }
+    }
     ```
