@@ -34,10 +34,26 @@ public:
 ```
 
 # 기본 메소드
-* BeginContact: 충돌 순간에 호출되는 메소드
+* BeginContact: PhysicsObject들의 Fixture가 겹치는 순간에 호출되는 메소드
     ```cpp
     void BeginContact(b2Contact* contact)
     { /* handle begin event */ }
     ```
 
-* EndContact: 
+* EndContact: PhysicsObject들의 Fixture가 겹치는 것을 멈추는 순간에 호출되는 메소드
+    ```cpp
+    void EndContact(b2Contact* contact)
+    { /* handle end event */ }
+    ```
+
+* PreSolve: 충돌을 감지한 후, 충돌을 처리하기 전에 호출되는 메소드
+    ```cpp
+    void PreSolve(b2Contact* contact, const b2Manifold* oldManifold)
+    { /* handle pre-solve event */ }
+    ```
+
+* PostSolve: 충돌 처리 이후에 호출되는 메소드
+    ```cpp
+    void PostSolve(b2Contact* contact, const b2ContactImpulse* impulse)
+    { /* handle post-solve event */ }
+    ```
