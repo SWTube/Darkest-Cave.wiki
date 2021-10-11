@@ -1,3 +1,15 @@
+![](https://user-images.githubusercontent.com/19571160/136760898-fedd98f3-a919-436f-b049-7556823a8c48.png)
+
+* Box2D Collision Processing Flowchart
+
+
+# 개요
+ContactListener는 PhysicsObject 간의 충돌 시에 호출되는 메소드*를 포함하는 클래스이다.
+
+Client는 ContactListener를 상속하는 클래스를 만들어 PhysicsWorld에 새로운 Contact Listener로 설정할 수 있다.
+
+*BeginContact, EndContact, PreSolve, PostSolve
+
 ```cpp
 class ContactListener : public b2ContactListener
 {
@@ -15,8 +27,4 @@ public:
     { /* handle post-solve event */ }
 };
 ```
-
-![](https://user-images.githubusercontent.com/19571160/136760898-fedd98f3-a919-436f-b049-7556823a8c48.png)
-
-* Box2D Collision Processing Flowchart
 
