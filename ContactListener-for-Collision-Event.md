@@ -8,6 +8,8 @@ ContactListener는 PhysicsObject 간의 충돌 시에 호출되는 메소드*를
 
 Client는 ContactListener를 상속하는 클래스를 만들어 PhysicsWorld에 새로운 Contact Listener로 설정할 수 있다.
 
+메소드를 수정하여 충돌 시 원하는 기능을 수행하게 만들 수 있다.
+
 *BeginContact, EndContact, PreSolve, PostSolve
 
 ```cpp
