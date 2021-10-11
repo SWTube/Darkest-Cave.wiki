@@ -2,6 +2,8 @@
 
 * Box2D Collision Processing Flowchart
 
+* [Box2D Documentation](https://box2d.org/documentation/md__d_1__git_hub_box2d_docs_dynamics.html#autotoc_md107)
+
 
 # 개요
 ContactListener는 PhysicsObject 간의 충돌 시에 호출되는 메소드*를 포함하는 클래스이다.
@@ -31,7 +33,6 @@ public:
     { /* handle post-solve event */ }
 };
 ```
-* [Box2D Documentation](https://box2d.org/documentation/md__d_1__git_hub_box2d_docs_dynamics.html#autotoc_md107)
 
 # 기본 메소드
 * BeginContact: 충돌 순간에 호출되는 메소드
