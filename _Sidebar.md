@@ -7,7 +7,7 @@
 * [Log](https://github.com/SWTube/Darkest-Cave/wiki/Log)
 * [MemoryPool](https://github.com/SWTube/Darkest-Cave/wiki/MemoryPool)
 * [String](https://github.com/SWTube/Darkest-Cave/wiki/String)
-* [Math] (https://github.com/SWTube/Darkest-Cave/wiki/Math)
+* [Math](https://github.com/SWTube/Darkest-Cave/wiki/Math)
 
 # Physics
 * [Collision Event](https://github.com/SWTube/Darkest-Cave/wiki/ContactListener-for-Collision-Event)
