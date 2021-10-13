@@ -74,5 +74,19 @@
 
 | Name | Description
 |:---:|---|
-|`float Sqrt(float value)`|![white](http://latex.codecogs.com/png.latex?\sqrt{value})를 반환한다.<br>(public member function)
-|`float InverseSqrt(float value)`|![white](http://latex.codecogs.com/png.latex?\frac{1}{1+sin(x)})<br>(public member function)
+|`float Sqrt(float value)`|sqrt(value)를 반환한다.<br>(public member function)
+|`float InverseSqrt(float value)`|1 / sqrt(value)를 반환한다.<br>(public member function)
+
+> 로그함수
+
+| Name | Description
+|:---:|---|
+|`float Log(float value)`|log(value)를 반환한다.<br>(public member function)
+
+> 보간법 (Interpolation)
+
+| Name | Description
+|:---:|---|
+|`float Lerp(const float one, const float other, float alpha)`|one과 other 사이의 값을 alpha의 비율로 계산하여 반환한다.<br>(0 <= alpha < 1)<br>(public member function)
+|`float NearestNeighbor(const float f0, const float f1, float t)`|f0과 f1 중 더 가까운 값을 반환한다.<br>(ex. NearestNeighbor(2.2, 3.9, 0.3) == 2.2<br>(public member function)
+|`float CatmullRomSpline(const float f0, const float f1, const float f2, const float f3, float f)`|값 f0, f1, f2, f3에 대해 매개변수 f를 갖는 스플라인 곡선을 얻음.<br>(public member function)
